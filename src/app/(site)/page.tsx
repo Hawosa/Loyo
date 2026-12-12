@@ -1,0 +1,254 @@
+import Link from "next/link";
+import { ApercuTelephone } from "@/components/apercu-telephone";
+import { BadgeStatut } from "@/components/ui/badge-statut";
+import { bouton } from "@/components/ui/classes";
+import { plans, planSurDemande } from "@/config/site";
+import { formaterMontant } from "@/lib/format";
+
+const avant = [
+  "Le cahier ouvert, tu appelles les locataires un par un.",
+  "Tu recopies les montants dans Excel le soir.",
+  "Tu envoies des captures d'écran WhatsApp à chaque propriétaire.",
+  "Les retards se découvrent tard, et les loyers dorment.",
+];
+const apres = [
+  "Le matin, la liste des retards est déjà triée, en tête de l'écran.",
+  "Un paiement reçu ? Deux touches, le tableau est à jour.",
+  "Un locataire oublie ? Un bouton ouvre WhatsApp avec le message prêt.",
+  "Le propriétaire consulte son rapport quand il veut, depuis Paris ou Montréal.",
+];
+
+const situations = [
+  {
+    moment: "Lundi 6, 8 h",
+    titre: "Tu sais qui n'a pas payé avant ton premier café",
+    texte:
+      "Le tableau du mois classe chaque bail : payé, partiel, en retard ou à venir. Les retards remontent en premier, avec le reste dû. Le montant total attendu et le taux d'encaissement sont en haut.",
+  },
+  {
+    moment: "Lundi 6, 8 h 05",
+    titre: "Tu relances sans chercher le numéro",
+    texte:
+      "Sur la ligne de Mamadou, tu touches « Relancer ». WhatsApp s'ouvre avec : « Bonjour Mamadou, votre loyer de décembre (75 000 FCFA) pour Studio 4 n'est pas encore réglé. Merci de nous contacter. » Tu relis, tu envoies. Rien ne part sans toi.",
+  },
+  {
+    moment: "Mercredi 8, 17 h",
+    titre: "Fatou passe à l'agence avec 100 000 FCFA sur 150 000",
+    texte:
+      "Tu touches « Encaisser », le reste dû est déjà prérempli : tu corriges le montant, choisis espèces ou Mobile Money, et valides. La ligne passe en « Partiel », le reste à payer est calculé.",
+  },
+];
+
+const faq = [
+  {
+    q: "Où sont stockées mes données ?",
+    r: "Chez Supabase, dans un centre de données en Europe (Paris). Chaque agence a son propre espace : la base de données elle-même refuse qu'une agence lise ou relie les données d'une autre.",
+  },
+  {
+    q: "Un propriétaire peut-il voir les biens des autres ?",
+    r: "Non. Son lien de rapport est secret, long de 64 caractères, et ne montre que ses biens. Tu peux le régénérer à tout moment : l'ancien lien cesse aussitôt de fonctionner.",
+  },
+  {
+    q: "Loyo envoie-t-il des messages WhatsApp à ma place ?",
+    r: "Non. Loyo prépare le message et ouvre WhatsApp sur ton téléphone. C'est toi qui envoies, depuis ton propre numéro.",
+  },
+  {
+    q: "Les locataires paient-ils dans Loyo ?",
+    r: "Pas pour l'instant. Tu enregistres les paiements reçus (espèces, Mobile Money, virement). Le paiement en ligne n'est pas prévu dans cette première version.",
+  },
+  {
+    q: "Y a-t-il un engagement ?",
+    r: "Aucun. Le plan Découverte est gratuit jusqu'à 5 biens, sans carte. Le plan Agence se paie au mois et s'arrête quand tu veux.",
+  },
+  {
+    q: "Plusieurs collaborateurs peuvent-ils utiliser le même compte ?",
+    r: "Aujourd'hui, un compte correspond à une agence et à un accès. Les accès multiples par agence viendront plus tard.",
+  },
+];
+
+export default function Accueil() {
+  return (
+    <main>
+      {/* Ouverture */}
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 lg:grid-cols-[1.1fr_1fr] lg:pt-20">
+        <div>
+          <p className="text-sm font-medium text-accent">Pour les agences qui gèrent 30 à 200 logements</p>
+          <h1 className="mt-3 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+            Chaque matin, tu sais qui n&apos;a pas payé.
+          </h1>
+          <p className="mt-5 max-w-xl text-lg text-texte-doux">
+            Loyo montre les loyers en retard en dix secondes, relance le locataire en un clic sur WhatsApp et envoie le
+            rapport au propriétaire, même s&apos;il vit à l&apos;étranger.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link href="/inscription" className={bouton.principal}>
+              Créer mon agence gratuitement
+            </Link>
+            <Link href="/tarifs" className={bouton.secondaire}>
+              Voir les tarifs
+            </Link>
+          </div>
+          <p className="mt-4 text-sm text-texte-doux">Gratuit jusqu&apos;à 5 biens. Sans carte bancaire.</p>
+        </div>
+        <ApercuTelephone />
+      </section>
+
+      {/* Avant / après */}
+      <section className="border-y border-bordure bg-surface">
+        <div className="mx-auto max-w-6xl px-5 py-16">
+          <h2 className="max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">
+            La fin du mois sans le cahier ni la tournée d&apos;appels
+          </h2>
+          <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-0 md:divide-x md:divide-bordure">
+            <div className="md:pr-10">
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-texte-doux">Aujourd&apos;hui</h3>
+              <ul className="mt-4 space-y-4">
+                {avant.map((t) => (
+                  <li key={t} className="flex gap-3 text-texte-doux">
+                    <span aria-hidden="true" className="mt-2 h-px w-4 shrink-0 bg-bordure-forte" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="md:pl-10">
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-accent">Avec Loyo</h3>
+              <ul className="mt-4 space-y-4">
+                {apres.map((t) => (
+                  <li key={t} className="flex gap-3">
+                    <span aria-hidden="true" className="mt-2 h-px w-4 shrink-0 bg-accent" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trois fonctions, trois situations */}
+      <section className="mx-auto max-w-6xl px-5 py-16">
+        <h2 className="max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">Une semaine à l&apos;agence, avec Loyo</h2>
+        <ol className="mt-10 space-y-10">
+          {situations.map((s, i) => (
+            <li key={s.titre} className="grid gap-3 border-l-2 border-bordure pl-6 md:grid-cols-[180px_1fr] md:gap-10 md:border-l-0 md:pl-0">
+              <p className="chiffres text-sm font-medium text-accent md:border-r md:border-bordure md:pr-6 md:text-right">
+                {String(i + 1).padStart(2, "0")} · {s.moment}
+              </p>
+              <div className="max-w-2xl">
+                <h3 className="text-lg font-semibold">{s.titre}</h3>
+                <p className="mt-2 text-texte-doux">{s.texte}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Rapport propriétaire */}
+      <section className="border-y border-bordure bg-surface-2">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 lg:grid-cols-2">
+          <div className="order-2 rounded-xl border border-bordure bg-surface p-5 lg:order-1">
+            <p className="text-xs text-texte-doux">Kaya Immo · rapport de décembre</p>
+            <p className="mt-1 font-semibold">Loyers de Aminata Koné</p>
+            <ul className="mt-4 divide-y divide-bordure text-sm">
+              {[
+                ["Villa Les Palmiers", "Cocody", "payee"],
+                ["Appartement A2", "Riviera", "en_retard"],
+                ["Bureau 302", "Plateau", "payee"],
+              ].map(([nom, q, s]) => (
+                <li key={nom} className="flex items-center justify-between gap-3 py-2.5">
+                  <span>
+                    <span className="font-medium">{nom}</span> <span className="text-texte-doux">· {q}</span>
+                  </span>
+                  <BadgeStatut statut={s} />
+                </li>
+              ))}
+            </ul>
+            <div className="mt-4 flex justify-between border-t border-bordure pt-3 text-sm">
+              <span className="text-texte-doux">Encaissé</span>
+              <span className="chiffres font-medium">
+                {formaterMontant(750000)} / {formaterMontant(950000)}
+              </span>
+            </div>
+          </div>
+          <div className="order-1 lg:order-2">
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Le propriétaire à Paris voit ses loyers sans t&apos;appeler</h2>
+            <p className="mt-4 text-texte-doux">
+              Beaucoup de propriétaires vivent loin d&apos;Abidjan. Plutôt que des captures d&apos;écran, tu leur envoies
+              une fois un lien secret. Ils y voient leurs biens, le statut de chaque loyer du mois, le total dû et le
+              total encaissé. Sans compte, sans mot de passe, lisible sur téléphone et imprimable.
+            </p>
+            <p className="mt-4 text-texte-doux">
+              Le lien ne montre que ses biens à lui. S&apos;il circule trop, tu le régénères en un clic.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Tarifs */}
+      <section className="mx-auto max-w-6xl px-5 py-16" aria-labelledby="titre-tarifs">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <h2 id="titre-tarifs" className="text-2xl font-semibold tracking-tight sm:text-3xl">Des prix pensés pour une agence</h2>
+          <Link href="/tarifs" className="text-sm font-medium text-accent hover:underline">
+            Détail des plans →
+          </Link>
+        </div>
+        <div className="mt-8 overflow-hidden rounded-xl border border-bordure bg-surface">
+          <table className="w-full text-left text-sm">
+            <tbody className="divide-y divide-bordure">
+              <tr>
+                <th scope="row" className="px-5 py-4 font-semibold">{plans.gratuit.nom}</th>
+                <td className="px-3 py-4 text-texte-doux">Jusqu&apos;à {plans.gratuit.limiteBiens} biens</td>
+                <td className="chiffres px-5 py-4 text-right font-medium">Gratuit</td>
+              </tr>
+              <tr className="bg-accent-doux">
+                <th scope="row" className="px-5 py-4 font-semibold text-accent">{plans.pro.nom}</th>
+                <td className="px-3 py-4">Jusqu&apos;à {plans.pro.limiteBiens} biens</td>
+                <td className="chiffres px-5 py-4 text-right font-medium">{formaterMontant(plans.pro.prix)} / mois</td>
+              </tr>
+              <tr>
+                <th scope="row" className="px-5 py-4 font-semibold">{planSurDemande.nom}</th>
+                <td className="px-3 py-4 text-texte-doux">Jusqu&apos;à {planSurDemande.limiteBiens} biens</td>
+                <td className="px-5 py-4 text-right font-medium">Sur demande</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="border-t border-bordure bg-surface">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-[1fr_2fr]">
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Questions franches</h2>
+          <div className="divide-y divide-bordure border-y border-bordure">
+            {faq.map((f) => (
+              <details key={f.q} className="group py-1">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 font-medium">
+                  {f.q}
+                  <span aria-hidden="true" className="text-texte-doux transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="pb-4 text-texte-doux">{f.r}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Appel final */}
+      <section className="mx-auto max-w-6xl px-5 py-16">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-xl bg-accent px-6 py-10 text-sur-accent sm:flex-row sm:items-center sm:px-10">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight">Essaie avec l&apos;agence d&apos;exemple</h2>
+            <p className="mt-2 opacity-90">Crée ton compte, charge l&apos;exemple Kaya Immo, et vois ton mois en deux minutes.</p>
+          </div>
+          <Link
+            href="/inscription"
+            className="inline-flex min-h-11 shrink-0 items-center rounded-lg bg-surface px-5 text-sm font-medium text-accent hover:bg-surface-2"
+          >
+            Créer mon agence
+          </Link>
+        </div>
+      </section>
+    </main>
+  );
+}

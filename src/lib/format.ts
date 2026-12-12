@@ -1,0 +1,82 @@
+const fmtMontant = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
+
+/** 150000 → « 150 000 FCFA » (espaces insécables). */
+export function formaterMontant(valeur: number | null | undefined, avecDevise = true): string {
+  const n = Math.round(valeur ?? 0);
+  const texte = fmtMontant.format(n).replace(/\s/g, " ");
+  return avecDevise ? `${texte} FCFA` : texte;
+}
+
+/** « 2026-12-05 » → « 5 déc. » (ou avec l'année). */
+export function formaterDate(iso: string | null | undefined, avecAnnee = false): string {
+  if (!iso) return "";
+  const [a, m, j] = iso.slice(0, 10).split("-").map(Number);
+  const d = new Date(Date.UTC(a, m - 1, j));
+  return new Intl.DateTimeFormat("fr-FR", {
+    day: "numeric",
+    month: "short",
+    year: avecAnnee ? "numeric" : undefined,
+    timeZone: "UTC",
+  }).format(d);
+}
+
+/** « 2026-12-01 » → « décembre 2026 ». */
+export function nomDuMois(mois: string): string {
+  const [a, m] = mois.split("-").map(Number);
+  return new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" }).format(
+    new Date(Date.UTC(a, m - 1, 1)),
+  );
+}
+
+/** Aujourd'hui à Abidjan (UTC+0), au format AAAA-MM-JJ. */
+export function aujourdhui(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+/** Premier jour du mois courant, ou du mois passé en paramètre « AAAA-MM » s'il est valide. */
+export function moisDepuisParam(param: string | string[] | undefined): string {
+  const p = Array.isArray(param) ? param[0] : param;
+  if (p && /^\d{4}-(0[1-9]|1[0-2])$/.test(p)) {
+    const annee = Number(p.slice(0, 4));
+    if (annee >= 2000 && annee <= 2100) return `${p}-01`;
+  }
+  return `${aujourdhui().slice(0, 7)}-01`;
+}
+
+/** Décale un mois « AAAA-MM-01 » de n mois. Renvoie « AAAA-MM ». */
+export function decalerMois(mois: string, n: number): string {
+  const [a, m] = mois.split("-").map(Number);
+  const d = new Date(Date.UTC(a, m - 1 + n, 1));
+  return d.toISOString().slice(0, 7);
+}
+
+/** Lien WhatsApp : numéro sans espaces ni +, texte encodé. */
+export function lienWhatsApp(telephone: string | null | undefined, texte: string): string {
+  const numero = (telephone ?? "").replace(/\D/g, "");
+  const base = numero ? `https://wa.me/${numero}` : "https://wa.me/";
+  return `${base}?text=${encodeURIComponent(texte)}`;
+}
+
+export function messageRelance(p: {
+  prenom: string;
+  mois: string;
+  montant: number;
+  bien: string;
+  agence: string;
+}): string {
+  return `Bonjour ${p.prenom}, votre loyer de ${nomDuMois(p.mois)} (${formaterMontant(p.montant)}) pour ${p.bien} n'est pas encore réglé. Merci de nous contacter. ${p.agence}`;
+}
+
+/** Prénom = premier mot du nom complet. */
+export function prenomDe(nomComplet: string | null | undefined): string {
+  return (nomComplet ?? "").trim().split(/\s+/)[0] ?? "";
+}
+
+/** « +2250700000001 » → « +225 07 00 00 00 01 » pour l'affichage. */
+export function formaterTelephone(tel: string | null | undefined): string {
+  if (!tel) return "";
+  const m = tel.match(/^\+(225|221|237|243|33|1)(\d+)$/);
+  if (!m) return tel;
+  const reste = m[2].replace(/(\d{2})(?=\d)/g, "$1 ");
+  return `+${m[1]} ${reste}`;
+}
