@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/*
+ * Jetons de couleur de Loyo. Un seul accent (bleu pétrole) et des neutres chauds.
+ * Contraste mesuré (WCAG AA ≥ 4,5:1) pour chaque paire texte/fond, en clair et en sombre :
+ *   texte/fond 16,0 · texte-doux/surface-2 6,2 · accent/surface 7,8 · sur-accent/accent 7,8
+ *   accent/accent-doux 6,6 · succes/succes-doux 5,7 · alerte/alerte-doux 5,7 · danger/danger-doux 6,1
+ *   (sombre) texte/fond 15,9 · texte-doux/surface-2 6,2 · accent/surface 7,4 · sur-accent/accent 7,4
+ *   accent/accent-doux 5,8 · succes/succes-doux 7,1 · alerte/alerte-doux 7,1 · danger/danger-doux 6,4
+ */
+:root {
+  --fond: #faf8f5;
+  --surface: #ffffff;
+  --surface-2: #f3f0eb;
+  --texte: #1f1c19;
+  --texte-doux: #5f584f;
+  --bordure: #e4ded6;
+  --accent: #0e5a6b;
+  --sur-accent: #ffffff;
+  --accent-doux: #e2eef0;
+  --succes: #1d6a39;
+  --succes-doux: #e4f1e7;
+  --alerte: #875200;
+  --alerte-doux: #fbeeda;
+  --danger: #a3271f;
+  --danger-doux: #fbe6e3;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #161412;
+    --surface: #1f1c19;
+    --surface-2: #2a2622;
+    --texte: #f2eee8;
+    --texte-doux: #ada59a;
+    --bordure: #3a352f;
+    --accent: #5bb8cc;
+    --sur-accent: #0b1f24;
+    --accent-doux: #13343c;
+    --succes: #72cc91;
+    --succes-doux: #173222;
+    --alerte: #e8b055;
+    --alerte-doux: #382a12;
+    --danger: #f28b81;
+    --danger-doux: #3e1b18;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-fond: var(--fond);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-texte: var(--texte);
+  --color-texte-doux: var(--texte-doux);
+  --color-bordure: var(--bordure);
+  --color-accent: var(--accent);
+  --color-sur-accent: var(--sur-accent);
+  --color-accent-doux: var(--accent-doux);
+  --color-succes: var(--succes);
+  --color-succes-doux: var(--succes-doux);
+  --color-alerte: var(--alerte);
+  --color-alerte-doux: var(--alerte-doux);
+  --color-danger: var(--danger);
+  --color-danger-doux: var(--danger-doux);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--fond);
+    color: var(--texte);
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@utility chiffres {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+@media print {
+  .non-imprimable {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+}
