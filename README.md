@@ -1,36 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Loyo
 
-## Getting Started
+Les loyers de ton agence, sous contrôle. Pour les agences qui gèrent 30 à 200 logements, Loyo montre chaque matin
+qui n'a pas payé, relance en un clic sur WhatsApp et envoie le rapport au propriétaire.
 
-First, run the development server:
+## Démarrer
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. `npm install`
+2. Copie `.env.example` en `.env.local` et remplis l'adresse et la clé publique Supabase.
+3. `npm run dev`, puis ouvre http://localhost:3000
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Vérifier
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`npm run verifier` lance le lint, les types et la construction.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Base de données
 
-## Learn More
+Les migrations sont dans `supabase/migrations/` (0001, 0002…). Une migration appliquée ne se modifie jamais :
+on en crée une nouvelle.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Voir `CLAUDE.md` pour les règles du projet et `docs/cahier-des-charges.md` pour le produit.
