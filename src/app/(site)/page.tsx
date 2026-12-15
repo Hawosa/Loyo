@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { VisuelImmobilier } from "@/components/visuel-immobilier";
-import { galerie, visuels } from "@/config/visuels";
+import { Apparition } from "@/components/apparition";
+import { DiaporamaOuverture } from "@/components/diaporama-ouverture";
+import { diaporama, galerie } from "@/config/visuels";
 import { BadgeStatut } from "@/components/ui/badge-statut";
 import { bouton } from "@/components/ui/classes";
 import { plans, planSurDemande } from "@/config/site";
@@ -73,25 +75,20 @@ export default function Accueil() {
       {/* Ouverture : grande photo d'immeuble, façon agence immobilière */}
       <section className="relative isolate overflow-hidden bg-nav-fond">
         <div className="absolute inset-0 -z-10">
-          <VisuelImmobilier
-            visuel={visuels.accueil}
-            className="h-full [&_img]:object-[50%_35%]"
-            sizes="100vw"
-            priorite
-          />
+          <DiaporamaOuverture diapos={diaporama} />
         </div>
         <div className="absolute inset-0 -z-10 bg-voile/55" aria-hidden="true" />
         <div className="mx-auto flex min-h-[78svh] max-w-6xl flex-col justify-end px-5 pt-24 pb-14 sm:pb-20">
-          <p className="text-xs font-medium tracking-[0.25em] text-or uppercase">Gestion locative · Dakar</p>
-          <span className="mt-4 block h-px w-16 bg-or" aria-hidden="true" />
-          <h1 className="mt-6 max-w-3xl font-serif text-4xl leading-tight font-medium text-nav-actif sm:text-6xl">
+          <p className="text-xs font-medium tracking-[0.25em] text-or uppercase motion-safe:animate-entree">Gestion locative · Dakar</p>
+          <span className="mt-4 block h-px w-16 bg-or motion-safe:animate-entree [animation-delay:120ms]" aria-hidden="true" />
+          <h1 className="mt-6 max-w-3xl font-serif text-4xl leading-tight font-medium text-nav-actif motion-safe:animate-entree [animation-delay:220ms] sm:text-6xl">
             Chaque matin, tu sais qui n&apos;a pas payé.
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-nav-actif/85">
+          <p className="mt-5 max-w-xl text-lg text-nav-actif/85 motion-safe:animate-entree [animation-delay:380ms]">
             Sall Immobilier montre les loyers en retard en dix secondes, relance le locataire en un clic sur WhatsApp et envoie le
             rapport au propriétaire, même s&apos;il vit à l&apos;étranger.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 motion-safe:animate-entree [animation-delay:520ms] sm:flex-row">
             <Link href="/inscription" className={bouton.secondaire}>
               Créer mon agence gratuitement
             </Link>
@@ -102,33 +99,36 @@ export default function Accueil() {
               Voir les tarifs
             </Link>
           </div>
-          <p className="mt-4 text-sm text-nav-actif/75">Gratuit jusqu&apos;à 5 biens. Sans carte bancaire.</p>
+          <p className="mt-4 text-sm text-nav-actif/75 motion-safe:animate-entree [animation-delay:620ms]">Gratuit jusqu&apos;à 5 biens. Sans carte bancaire.</p>
         </div>
       </section>
 
       {/* Galerie : les biens gérés */}
       <section className="mx-auto max-w-6xl px-5 py-16">
-        <p className="text-xs font-medium tracking-[0.25em] text-or-texte uppercase">Votre patrimoine en gestion</p>
-        <h2 className="mt-3 max-w-2xl font-serif text-3xl font-medium tracking-tight sm:text-4xl">
-          Immeubles, villas, appartements : un seul registre
-        </h2>
+        <Apparition>
+          <p className="text-xs font-medium tracking-[0.25em] text-or-texte uppercase">Votre patrimoine en gestion</p>
+          <h2 className="mt-3 max-w-2xl font-serif text-3xl font-medium tracking-tight sm:text-4xl">
+            Immeubles, villas, appartements : un seul registre
+          </h2>
+        </Apparition>
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {galerie.map((g) => (
-            <li key={g.titre} className="group">
+          {galerie.map((g, i) => (
+            <Apparition as="li" key={g.titre} delai={i * 120} className="group">
               <VisuelImmobilier
                 visuel={g.visuel}
-                className="aspect-[3/4] rounded-lg border border-bordure"
+                className="aspect-[3/4] rounded-lg border border-bordure [&_img]:transition-transform [&_img]:duration-[1200ms] [&_img]:ease-out motion-safe:group-hover:[&_img]:scale-105"
                 sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
               />
               <h3 className="mt-4 font-serif text-xl font-medium">{g.titre}</h3>
-              <span className="mt-2 block h-px w-10 bg-or" aria-hidden="true" />
+              <span className="mt-2 block h-px w-10 bg-or transition-all duration-500 group-hover:w-20" aria-hidden="true" />
               <p className="mt-3 text-sm text-texte-doux">{g.texte}</p>
-            </li>
+            </Apparition>
           ))}
         </ul>
       </section>
 
       {/* Avant / après */}
+      <Apparition>
       <section className="border-y border-bordure bg-surface">
         <div className="mx-auto max-w-6xl px-5 py-16">
           <h2 className="max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -160,8 +160,10 @@ export default function Accueil() {
           </div>
         </div>
       </section>
+      </Apparition>
 
       {/* Trois fonctions, trois situations */}
+      <Apparition>
       <section className="mx-auto max-w-6xl px-5 py-16">
         <h2 className="max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">Une semaine à l&apos;agence, avec Sall Immobilier</h2>
         <ol className="mt-10 space-y-10">
@@ -178,8 +180,10 @@ export default function Accueil() {
           ))}
         </ol>
       </section>
+      </Apparition>
 
       {/* Rapport propriétaire */}
+      <Apparition>
       <section className="border-y border-bordure bg-surface-2">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 lg:grid-cols-2">
           <div className="order-2 rounded-xl border border-bordure bg-surface p-5 lg:order-1">
@@ -219,8 +223,10 @@ export default function Accueil() {
           </div>
         </div>
       </section>
+      </Apparition>
 
       {/* Tarifs */}
+      <Apparition>
       <section className="mx-auto max-w-6xl px-5 py-16" aria-labelledby="titre-tarifs">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <h2 id="titre-tarifs" className="text-2xl font-semibold tracking-tight sm:text-3xl">Des prix pensés pour une agence</h2>
@@ -250,8 +256,10 @@ export default function Accueil() {
           </table>
         </div>
       </section>
+      </Apparition>
 
       {/* FAQ */}
+      <Apparition>
       <section className="border-t border-bordure bg-surface">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-[1fr_2fr]">
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Questions franches</h2>
@@ -268,8 +276,10 @@ export default function Accueil() {
           </div>
         </div>
       </section>
+      </Apparition>
 
       {/* Appel final */}
+      <Apparition>
       <section className="mx-auto max-w-6xl px-5 py-16">
         <div className="flex flex-col items-start justify-between gap-6 rounded-xl bg-accent px-6 py-10 text-sur-accent sm:flex-row sm:items-center sm:px-10">
           <div>
@@ -284,6 +294,7 @@ export default function Accueil() {
           </Link>
         </div>
       </section>
+      </Apparition>
     </main>
   );
 }

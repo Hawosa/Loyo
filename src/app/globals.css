@@ -140,3 +140,28 @@ body {
     color: #000;
   }
 }
+
+/* Mouvements de l'accueil : lents et discrets, coupés si l'utilisateur réduit les animations. */
+@theme {
+  --animate-zoom-lent: zoom-lent 9s ease-out forwards;
+  --animate-entree: entree 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes zoom-lent {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.08);
+    }
+  }
+  @keyframes entree {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
