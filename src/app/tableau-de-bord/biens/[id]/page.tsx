@@ -10,6 +10,8 @@ import { aujourdhui, formaterDate, formaterMontant, formaterTelephone, nomDuMois
 import { EnTete } from "../../_composants/en-tete";
 import { ChampsBien, LIBELLES_TYPE } from "../../_composants/champs-bien";
 import { ActionConfirmee } from "../../_composants/action-confirmee";
+import { PhotosBien } from "../../_composants/photos-bien";
+import { liensPhotos, MAX_PHOTOS_PAR_BIEN } from "@/lib/photos";
 import { mettreEnLocation, modifierBien, supprimerBien, terminerBail } from "../../_actions/biens";
 
 export const metadata: Metadata = { title: "Fiche du bien" };
@@ -26,7 +28,7 @@ export default async function PageBien({ params }: PageProps<"/tableau-de-bord/b
     .maybeSingle();
   if (!bien) notFound();
 
-  const [{ data: bail }, { data: historique }, { data: proprietaires }, { data: locataires }] = await Promise.all([
+  const [{ data: bail }, { data: historique }, { data: proprietaires }, { data: locataires }, { data: photos }] = await Promise.all([
     supabase
       .from("baux")
       .select("id, loyer_mensuel, jour_echeance, debut, locataires(id, nom_complet, telephone)")
@@ -41,7 +43,13 @@ export default async function PageBien({ params }: PageProps<"/tableau-de-bord/b
       .limit(24),
     supabase.from("proprietaires").select("id, nom_complet").order("nom_complet"),
     supabase.from("locataires").select("id, nom_complet").order("nom_complet"),
+    supabase.from("photos_biens").select("id, chemin, principale").eq("bien_id", id).order("cree_le"),
   ]);
+  const liens = await liensPhotos(supabase, (photos ?? []).map((p) => p.chemin));
+  const photosAffichees = (photos ?? []).flatMap((p) => {
+    const url = liens.get(p.chemin);
+    return url ? [{ id: p.id, url, principale: p.principale }] : [];
+  });
   const auj = aujourdhui();
 
   return (
@@ -58,6 +66,8 @@ export default async function PageBien({ params }: PageProps<"/tableau-de-bord/b
           </>
         }
       />
+
+      <PhotosBien bienId={bien.id} nomBien={bien.nom} photos={photosAffichees} max={MAX_PHOTOS_PAR_BIEN} />
 
       <div className="grid gap-4 lg:grid-cols-3">
         <section className={`${carte} p-5 lg:col-span-2`}>
