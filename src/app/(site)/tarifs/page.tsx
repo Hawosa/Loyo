@@ -4,7 +4,7 @@ import { bouton } from "@/components/ui/classes";
 import { plans, planSurDemande, site } from "@/config/site";
 import { formaterMontant } from "@/lib/format";
 
-export const metadata: Metadata = { title: "Tarifs", description: "Les plans de Loyo : gratuit jusqu'à 5 biens, Agence à 15 000 FCFA par mois." };
+export const metadata: Metadata = { title: "Tarifs", description: "Les plans de Sall Immobilier : gratuit jusqu'à 5 biens, Agence à 15 000 FCFA par mois." };
 
 const inclus = [
   "Tableau des loyers du mois",

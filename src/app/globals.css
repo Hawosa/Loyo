@@ -1,52 +1,69 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────
-   Loyo · jetons de couleur
-   Un seul accent (bleu pétrole) + neutres chauds.
+   Sall Immobilier · jetons de couleur
+   « La maison de gestion » : vert profond (identité),
+   or champagne (filets et repères seulement), blanc cassé, noir doux.
    Contrastes AA mesurés : voir docs/design.md
    ───────────────────────────────────────────── */
 :root {
-  --fond: #faf8f5;
+  --fond: #f6f5f1;
   --surface: #ffffff;
-  --surface-2: #f3f0eb;
-  --bordure: #e4dfd7;
-  --bordure-forte: #cfc8bd;
-  --texte: #1c1a17;
-  --texte-doux: #5e5850;
-  --accent: #0e5a6b;
-  --accent-survol: #0b4855;
-  --accent-doux: #e3eff1;
-  --sur-accent: #ffffff;
-  --succes: #1d6b3a;
-  --succes-doux: #e4f2e8;
-  --alerte: #8a5300;
-  --alerte-doux: #fbefd9;
-  --danger: #b42318;
-  --danger-doux: #fce8e6;
-  --anneau: #0e5a6b;
+  --surface-2: #efede7;
+  --bordure: #e3e0d8;
+  --bordure-forte: #cbc7bc;
+  --texte: #242b29;
+  --texte-doux: #5f6764;
+  --accent: #173f3a;
+  --accent-survol: #10302c;
+  --accent-doux: #e4ece9;
+  --sur-accent: #f6f5f1;
+  --or: #c5a46d;
+  --or-texte: #8a6a35;
+  --or-doux: #f3ecdf;
+  --nav-fond: #173f3a;
+  --nav-texte: #b9c7c2;
+  --nav-actif: #f6f5f1;
+  --nav-survol: #1e4a44;
+  --nav-bordure: #2a544e;
+  --succes: #1f5e46;
+  --succes-doux: #e3efe8;
+  --alerte: #8a5a12;
+  --alerte-doux: #f7ecd6;
+  --danger: #a3362a;
+  --danger-doux: #f8e5e1;
+  --anneau: #173f3a;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --fond: #141311;
-    --surface: #1c1a18;
-    --surface-2: #262320;
-    --bordure: #34302b;
-    --bordure-forte: #4a453e;
-    --texte: #f2efea;
-    --texte-doux: #aba49b;
-    --accent: #5cbacd;
-    --accent-survol: #7ccadb;
-    --accent-doux: #13353c;
-    --sur-accent: #0a1e23;
-    --succes: #63c585;
-    --succes-doux: #16301f;
-    --alerte: #e6b655;
-    --alerte-doux: #3a2b0f;
-    --danger: #f2857a;
-    --danger-doux: #3e1b17;
-    --anneau: #5cbacd;
+    --fond: #111715;
+    --surface: #18201e;
+    --surface-2: #212b28;
+    --bordure: #2c3734;
+    --bordure-forte: #3e4a46;
+    --texte: #eeede8;
+    --texte-doux: #a4ada9;
+    --accent: #9cc5bb;
+    --accent-survol: #b6d6ce;
+    --accent-doux: #1c3330;
+    --sur-accent: #0f1e1b;
+    --or: #c5a46d;
+    --or-texte: #d2b583;
+    --or-doux: #2a2417;
+    --nav-fond: #0f2a26;
+    --nav-texte: #b9c7c2;
+    --nav-actif: #f6f5f1;
+    --nav-survol: #173a35;
+    --nav-bordure: #22423d;
+    --succes: #7ccba4;
+    --succes-doux: #163226;
+    --alerte: #e2b565;
+    --alerte-doux: #3a2c12;
+    --danger: #f0968a;
+    --danger-doux: #3d1d18;
+    --anneau: #9cc5bb;
     color-scheme: dark;
   }
 }
@@ -70,20 +87,41 @@
   --color-danger: var(--danger);
   --color-danger-doux: var(--danger-doux);
   --color-anneau: var(--anneau);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-or: var(--or);
+  --color-or-texte: var(--or-texte);
+  --color-or-doux: var(--or-doux);
+  --color-nav-fond: var(--nav-fond);
+  --color-nav-texte: var(--nav-texte);
+  --color-nav-actif: var(--nav-actif);
+  --color-nav-survol: var(--nav-survol);
+  --color-nav-bordure: var(--nav-bordure);
+  --font-sans: var(--font-plex-sans);
+  --font-serif: var(--font-source-serif);
 }
 
 body {
   background: var(--fond);
   color: var(--texte);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-plex-sans), system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Chiffres tabulaires pour tous les montants */
 .chiffres {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1;
+}
+
+/* Surtitre : petites majuscules espacées, or lisible. Une fois par page. */
+.surtitre {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--or-texte);
 }
 
 :focus-visible {

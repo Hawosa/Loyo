@@ -39,7 +39,7 @@ export default async function PageProprietaires() {
                     <p className="truncate font-medium">{p.nom_complet}</p>
                     <p className="text-sm text-texte-doux">{p.pays ?? "Pays non renseigné"}</p>
                   </div>
-                  <p className="text-sm text-texte-doux">
+                  <p className="shrink-0 whitespace-nowrap text-sm text-texte-doux">
                     {nb} bien{nb > 1 ? "s" : ""}
                   </p>
                 </Link>

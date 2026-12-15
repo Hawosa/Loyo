@@ -28,7 +28,7 @@ export function nomDuMois(mois: string): string {
   );
 }
 
-/** Aujourd'hui à Abidjan (UTC+0), au format AAAA-MM-JJ. */
+/** Aujourd'hui à Dakar (UTC+0), au format AAAA-MM-JJ. */
 export function aujourdhui(): string {
   return new Date().toISOString().slice(0, 10);
 }
@@ -77,6 +77,25 @@ export function formaterTelephone(tel: string | null | undefined): string {
   if (!tel) return "";
   const m = tel.match(/^\+(225|221|237|243|33|1)(\d+)$/);
   if (!m) return tel;
-  const reste = m[2].replace(/(\d{2})(?=\d)/g, "$1 ");
-  return `+${m[1]} ${reste}`;
+  // Espaces insécables : le numéro ne se coupe jamais en fin de ligne sur téléphone.
+  const reste = m[2].replace(/(\d{2})(?=\d)/g, "$1\u00a0");
+  return `+${m[1]}\u00a0${reste}`;
+}
+
+/** « 2026-12-15 » → « lundi 15 décembre 2026 ». */
+export function formaterJourComplet(iso: string): string {
+  const [a, m, j] = iso.slice(0, 10).split("-").map(Number);
+  return new Intl.DateTimeFormat("fr-FR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(a, m - 1, j)));
+}
+
+/** Nombre de jours entre deux dates « AAAA-MM-JJ » (b − a). */
+export function joursEntre(a: string, b: string): number {
+  const d = (s: string) => Date.UTC(Number(s.slice(0, 4)), Number(s.slice(5, 7)) - 1, Number(s.slice(8, 10)));
+  return Math.round((d(b) - d(a)) / 86_400_000);
 }
