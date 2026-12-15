@@ -213,6 +213,8 @@ Les deux comptes actuels deviennent chacun une agence dont ils sont OWNER. Les m
 
 ## 8. Décisions à prendre par Sall (avant la phase 1 ou pendant)
 
+> Réponses de Sall le 15/12/2026 : tests sur un **second projet Supabase gratuit** ; on **garde le dépôt `loyo`** ; **oui**, un employé peut appartenir à plusieurs agences. La question 2 (offres payantes) reste ouverte.
+
 1. **Environnement de test** (D1) : second projet Supabase gratuit (recommandé pour commencer, gratuit, isolé) ou autre option.
 2. **Hébergement payant** (D2) : à quel moment passer en Supabase Pro et Vercel Pro (au plus tard avant la première agence pilote).
 3. **Dépôt** (D7) : nouveau dépôt privé `sall-immobilier` ou dépôt `loyo` passé en privé.
