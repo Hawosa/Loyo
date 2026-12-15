@@ -30,12 +30,15 @@ export default async function PageRapport({ params, searchParams }: PageProps<"/
 
   const mois = moisDepuisParam(paramMois);
   const supabase = creerClientPublic();
-  const { data, error } = await supabase.rpc("rapport_proprietaire", { p_jeton: jeton, p_mois: mois });
+  const [{ data, error }, { data: whatsapp }] = await Promise.all([
+    supabase.rpc("rapport_proprietaire", { p_jeton: jeton, p_mois: mois }),
+    supabase.rpc("whatsapp_agence_rapport", { p_jeton: jeton }),
+  ]);
   if (error || !data?.length) return <LienInvalide />;
 
   const { proprietaire_nom, agence_nom } = data[0];
-  // Absent tant que la migration 0004 n'est pas appliquée : le bouton ne s'affiche simplement pas.
-  const agenceWhatsapp = (data[0] as { agence_whatsapp?: string | null }).agence_whatsapp ?? null;
+  // Numéro WhatsApp de l'agence (null s'il n'est pas saisi) : sans numéro, pas de bouton.
+  const agenceWhatsapp = typeof whatsapp === "string" ? whatsapp : null;
   const lignes = data.filter((l) => l.bien_nom);
   const du = lignes.reduce((s, l) => s + (l.montant_du ?? 0), 0);
   const paye = lignes.reduce((s, l) => s + Math.min(l.total_paye ?? 0, l.montant_du ?? 0), 0);

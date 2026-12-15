@@ -332,11 +332,14 @@ export type Database = {
     };
     Functions: {
       generer_echeances: { Args: { p_mois: string }; Returns: number };
+      whatsapp_agence_rapport: {
+        Args: { p_jeton: string };
+        Returns: string | null;
+      };
       rapport_proprietaire: {
         Args: { p_jeton: string; p_mois: string };
         Returns: {
           agence_nom: string;
-          agence_whatsapp: string | null;
           bien_nom: string;
           montant_du: number;
           proprietaire_nom: string;
