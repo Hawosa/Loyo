@@ -23,19 +23,16 @@ const apres = [
 
 const situations = [
   {
-    moment: "Lundi 6, 8 h",
     titre: "Tu sais qui n'a pas payé avant ton premier café",
     texte:
       "Le tableau du mois classe chaque bail : payé, partiel, en retard ou à venir. Les retards remontent en premier, avec le reste dû. Le montant total attendu et le taux d'encaissement sont en haut.",
   },
   {
-    moment: "Lundi 6, 8 h 05",
     titre: "Tu relances sans chercher le numéro",
     texte:
       "Sur la ligne de Mamadou, tu touches « Relancer ». WhatsApp s'ouvre avec : « Bonjour Mamadou, votre loyer de décembre (75 000 FCFA) pour Studio 4 n'est pas encore réglé. Merci de nous contacter. » Tu relis, tu envoies. Rien ne part sans toi.",
   },
   {
-    moment: "Mercredi 8, 17 h",
     titre: "Fatou passe à l'agence avec 100 000 FCFA sur 150 000",
     texte:
       "Tu touches « Encaisser », le reste dû est déjà prérempli : tu corriges le montant, choisis espèces ou Mobile Money, et valides. La ligne passe en « Partiel », le reste à payer est calculé.",
@@ -166,19 +163,15 @@ export default function Accueil() {
       <Apparition>
       <section className="mx-auto max-w-6xl px-5 py-16">
         <h2 className="max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">Une semaine à l&apos;agence, avec Sall Immobilier</h2>
-        <ol className="mt-10 space-y-10">
-          {situations.map((s, i) => (
-            <li key={s.titre} className="grid gap-3 border-l-2 border-bordure pl-6 md:grid-cols-[180px_1fr] md:gap-10 md:border-l-0 md:pl-0">
-              <p className="chiffres text-sm font-medium text-accent md:border-r md:border-bordure md:pr-6 md:text-right">
-                {String(i + 1).padStart(2, "0")} · {s.moment}
-              </p>
-              <div className="max-w-2xl">
-                <h3 className="text-lg font-semibold">{s.titre}</h3>
-                <p className="mt-2 text-texte-doux">{s.texte}</p>
-              </div>
+        <ul className="mt-10 grid gap-10 md:grid-cols-3">
+          {situations.map((s) => (
+            <li key={s.titre}>
+              <span className="block h-px w-10 bg-or" aria-hidden="true" />
+              <h3 className="mt-4 text-lg font-semibold">{s.titre}</h3>
+              <p className="mt-2 text-texte-doux">{s.texte}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </section>
       </Apparition>
 
