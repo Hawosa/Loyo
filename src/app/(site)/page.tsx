@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ApercuTelephone } from "@/components/apercu-telephone";
+import { VisuelImmobilier } from "@/components/visuel-immobilier";
+import { visuels } from "@/config/visuels";
 import { BadgeStatut } from "@/components/ui/badge-statut";
 import { bouton } from "@/components/ui/classes";
 import { plans, planSurDemande } from "@/config/site";
@@ -89,7 +91,19 @@ export default function Accueil() {
           </div>
           <p className="mt-4 text-sm text-texte-doux">Gratuit jusqu&apos;à 5 biens. Sans carte bancaire.</p>
         </div>
-        <ApercuTelephone />
+        <div className="relative py-6 lg:py-10">
+          <div className="absolute top-0 right-0 bottom-14 left-[12%]">
+            <VisuelImmobilier
+              visuel={visuels.accueil}
+              className="h-full rounded-lg border border-or/60"
+              sizes="(min-width: 1024px) 45vw, 90vw"
+              priorite
+            />
+          </div>
+          <div className="relative">
+            <ApercuTelephone />
+          </div>
+        </div>
       </section>
 
       {/* Avant / après */}
