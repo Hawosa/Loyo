@@ -71,3 +71,11 @@ export const galerie: { titre: string; texte: string; visuel: NonNullable<Visuel
     },
   },
 ];
+
+/** Diaporama de la grande photo d'accueil (la première est chargée en priorité). */
+export const diaporama: { src: string; alt: string }[] = [
+  visuels.accueil ?? { src: "/images/accueil-dakar.jpg", alt: "Immeuble moderne à Dakar" },
+  galerie[0].visuel,
+  galerie[3].visuel,
+  galerie[1].visuel,
+];
