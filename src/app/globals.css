@@ -22,6 +22,7 @@
   --or-texte: #8a6a35;
   --or-doux: #f3ecdf;
   --nav-fond: #173f3a;
+  --voile: #161c1a; /* voile sombre sur les grandes photos, identique en mode sombre */
   --nav-texte: #b9c7c2;
   --nav-actif: #f6f5f1;
   --nav-survol: #1e4a44;
@@ -91,6 +92,7 @@
   --color-or-texte: var(--or-texte);
   --color-or-doux: var(--or-doux);
   --color-nav-fond: var(--nav-fond);
+  --color-voile: var(--voile);
   --color-nav-texte: var(--nav-texte);
   --color-nav-actif: var(--nav-actif);
   --color-nav-survol: var(--nav-survol);
