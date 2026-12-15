@@ -62,11 +62,16 @@ export default async function LayoutTableauDeBord({ children }: LayoutProps<"/ta
           <Link href="/tableau-de-bord" className="rounded-md">
             <Logo inverse />
           </Link>
-          <form action={deconnecter}>
-            <button type="submit" className="min-h-11 rounded-md px-3 text-sm text-nav-texte hover:bg-nav-survol hover:text-nav-actif">
-              Quitter
-            </button>
-          </form>
+          <div className="flex items-center">
+            <Link href="/tableau-de-bord/parametres" className="inline-flex min-h-11 items-center rounded-md px-3 text-sm text-nav-texte hover:bg-nav-survol hover:text-nav-actif">
+              Paramètres
+            </Link>
+            <form action={deconnecter}>
+              <button type="submit" className="min-h-11 rounded-md px-3 text-sm text-nav-texte hover:bg-nav-survol hover:text-nav-actif">
+                Quitter
+              </button>
+            </form>
+          </div>
         </header>
 
         <main className="mx-auto w-full max-w-[1240px] flex-1 px-4 pt-6 pb-28 sm:px-6 lg:px-10 lg:pt-9 lg:pb-14">{children}</main>

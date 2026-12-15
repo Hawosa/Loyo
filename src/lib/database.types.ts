@@ -254,18 +254,21 @@ export type Database = {
           nom_agence: string | null;
           plan: string;
           user_id: string;
+          whatsapp_agence: string | null;
         };
         Insert: {
           cree_le?: string;
           nom_agence?: string | null;
           plan?: string;
           user_id?: string;
+          whatsapp_agence?: string | null;
         };
         Update: {
           cree_le?: string;
           nom_agence?: string | null;
           plan?: string;
           user_id?: string;
+          whatsapp_agence?: string | null;
         };
         Relationships: [];
       };
@@ -333,6 +336,7 @@ export type Database = {
         Args: { p_jeton: string; p_mois: string };
         Returns: {
           agence_nom: string;
+          agence_whatsapp: string | null;
           bien_nom: string;
           montant_du: number;
           proprietaire_nom: string;

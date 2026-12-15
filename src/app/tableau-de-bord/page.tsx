@@ -63,7 +63,7 @@ function Indicateur({ titre, valeur, note, ton, enfant }: { titre: string; valeu
 
 export default async function PageTableauDeBord({ searchParams }: PageProps<"/tableau-de-bord">) {
   const params = await searchParams;
-  const { supabase, nomAgence } = await lireProfil();
+  const { supabase, nomAgence, whatsappAgence } = await lireProfil();
   const mois = moisDepuisParam(params.mois);
   const filtre = FILTRES.some((f) => f.id === params.filtre) ? String(params.filtre) : "tout";
   const auj = aujourdhui();
@@ -130,6 +130,7 @@ export default async function PageTableauDeBord({ searchParams }: PageProps<"/ta
         montant: e.reste_du ?? e.montant_du ?? 0,
         bien: e.bien_nom ?? "",
         agence: nomAgence,
+        telephoneAgence: whatsappAgence,
       }),
     ),
   }));
@@ -195,6 +196,15 @@ export default async function PageTableauDeBord({ searchParams }: PageProps<"/ta
           </>
         }
       />
+
+      {whatsappAgence ? null : (
+        <p className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-or/50 bg-or-doux px-4 py-3 text-sm">
+          <span>Ajoutez le numéro WhatsApp de votre agence : il apparaîtra dans vos relances et sur le rapport des propriétaires.</span>
+          <Link href="/tableau-de-bord/parametres" className="font-medium text-accent underline-offset-2 hover:underline">
+            Ajouter le numéro
+          </Link>
+        </p>
+      )}
 
       <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-bordure bg-bordure xl:grid-cols-4">
         <Indicateur titre="Loyers attendus" valeur={<Fcfa valeur={attendu} />} note={pluriel(toutes.length, "échéance")} />

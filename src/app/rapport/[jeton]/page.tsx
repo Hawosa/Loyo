@@ -4,7 +4,7 @@ import { SymboleLoyo } from "@/components/logo";
 import { BadgeStatut } from "@/components/ui/badge-statut";
 import { bouton, carte } from "@/components/ui/classes";
 import { creerClientPublic } from "@/lib/supabase/public";
-import { decalerMois, formaterMontant, moisDepuisParam, nomDuMois } from "@/lib/format";
+import { decalerMois, formaterMontant, formaterTelephone, lienWhatsApp, moisDepuisParam, nomDuMois } from "@/lib/format";
 import { BoutonImprimer } from "./bouton-imprimer";
 
 export const metadata: Metadata = {
@@ -34,6 +34,8 @@ export default async function PageRapport({ params, searchParams }: PageProps<"/
   if (error || !data?.length) return <LienInvalide />;
 
   const { proprietaire_nom, agence_nom } = data[0];
+  // Absent tant que la migration 0004 n'est pas appliquée : le bouton ne s'affiche simplement pas.
+  const agenceWhatsapp = (data[0] as { agence_whatsapp?: string | null }).agence_whatsapp ?? null;
   const lignes = data.filter((l) => l.bien_nom);
   const du = lignes.reduce((s, l) => s + (l.montant_du ?? 0), 0);
   const paye = lignes.reduce((s, l) => s + Math.min(l.total_paye ?? 0, l.montant_du ?? 0), 0);
@@ -95,6 +97,25 @@ export default async function PageRapport({ params, searchParams }: PageProps<"/
           <p className="px-4 py-8 text-center text-sm text-texte-doux">Aucun bien à afficher.</p>
         )}
       </section>
+
+      {agenceWhatsapp ? (
+        <section className={`${carte} sans-impression mt-4 flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between`} aria-label="Contacter l'agence">
+          <div>
+            <p className="font-medium">Une question sur vos loyers ?</p>
+            <p className="text-sm text-texte-doux">
+              {agence_nom ?? "Votre agence"} · <span className="whitespace-nowrap">{formaterTelephone(agenceWhatsapp)}</span>
+            </p>
+          </div>
+          <a
+            href={lienWhatsApp(agenceWhatsapp, `Bonjour, je suis ${proprietaire_nom}. J'ai une question sur le rapport de ${nomDuMois(mois)}.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={bouton.principal}
+          >
+            Écrire à l&apos;agence sur WhatsApp
+          </a>
+        </section>
+      ) : null}
 
       <footer className="mt-8 text-center text-xs text-texte-doux">
         Rapport tenu à jour par {agence_nom ?? "votre agence"} avec Sall Immobilier. Ce lien est personnel : ne le partagez pas.
