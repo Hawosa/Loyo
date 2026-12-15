@@ -29,8 +29,8 @@ export function LigneEcheance({ l }: { l: DonneesLigne }) {
     <li className="px-4 py-3 sm:px-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            <p className="truncate font-medium">{l.locataire}</p>
+          <div className="flex min-w-0 items-center gap-2">
+            <p className="min-w-0 truncate font-medium">{l.locataire}</p>
             <BadgeStatut statut={l.statut} />
           </div>
           <p className="truncate text-sm text-texte-doux">
@@ -40,15 +40,15 @@ export function LigneEcheance({ l }: { l: DonneesLigne }) {
             {l.quartier ? ` · ${l.quartier}` : ""} · avant le {formaterDate(l.dateLimite)}
           </p>
         </div>
-        <div className="flex items-center justify-between gap-4 sm:justify-end">
-          <div className="text-right">
-            <p className="chiffres font-medium">{formaterMontant(l.montantDu)}</p>
-            <p className={`chiffres text-sm ${l.reste > 0 ? "text-texte-doux" : "text-succes"}`}>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end sm:gap-4">
+          <div className="flex items-baseline justify-between gap-3 sm:block sm:text-right">
+            <p className="chiffres whitespace-nowrap font-medium">{formaterMontant(l.montantDu)}</p>
+            <p className={`chiffres whitespace-nowrap text-sm ${l.reste > 0 ? "text-texte-doux" : "text-succes"}`}>
               {l.reste > 0 ? `Reste ${formaterMontant(l.reste)}` : "Soldé"}
             </p>
           </div>
           {nonPaye ? (
-            <div className="flex shrink-0 gap-2">
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
               <a
                 href={l.lienRelance}
                 target="_blank"

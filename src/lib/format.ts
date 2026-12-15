@@ -77,6 +77,7 @@ export function formaterTelephone(tel: string | null | undefined): string {
   if (!tel) return "";
   const m = tel.match(/^\+(225|221|237|243|33|1)(\d+)$/);
   if (!m) return tel;
-  const reste = m[2].replace(/(\d{2})(?=\d)/g, "$1 ");
-  return `+${m[1]} ${reste}`;
+  // Espaces insécables : le numéro ne se coupe jamais en fin de ligne sur téléphone.
+  const reste = m[2].replace(/(\d{2})(?=\d)/g, "$1\u00a0");
+  return `+${m[1]}\u00a0${reste}`;
 }

@@ -7,18 +7,18 @@ export default function LayoutSite({ children }: LayoutProps<"/">) {
   return (
     <>
       <header className="border-b border-bordure bg-fond">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-5">
           <Link href="/" aria-label="Accueil Loyo">
             <Logo />
           </Link>
-          <nav className="flex items-center gap-1 text-sm">
-            <Link href="/tarifs" className={`${bouton.discret} hidden sm:inline-flex`}>
+          <nav className="flex shrink-0 items-center gap-1 text-sm">
+            <Link href="/tarifs" className={`${bouton.discret} max-sm:hidden`}>
               Tarifs
             </Link>
-            <Link href="/connexion" className={bouton.discret}>
+            <Link href="/connexion" className={`${bouton.discret} max-sm:px-3`}>
               Connexion
             </Link>
-            <Link href="/inscription" className={bouton.principal}>
+            <Link href="/inscription" className={`${bouton.principal} max-sm:px-3`}>
               Essayer
             </Link>
           </nav>

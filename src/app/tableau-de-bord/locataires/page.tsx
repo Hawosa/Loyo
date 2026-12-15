@@ -36,16 +36,16 @@ export default async function PageLocataires() {
             const bail = bailDe.get(l.id);
             return (
               <li key={l.id}>
-                <Link href={`/tableau-de-bord/locataires/${l.id}`} className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-surface-2">
+                <Link href={`/tableau-de-bord/locataires/${l.id}`} className="flex flex-col gap-1 px-5 py-3 hover:bg-surface-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                   <div className="min-w-0">
                     <p className="truncate font-medium">{l.nom_complet}</p>
-                    <p className="text-sm text-texte-doux">{formaterTelephone(l.telephone)}</p>
+                    <p className="whitespace-nowrap text-sm text-texte-doux">{formaterTelephone(l.telephone)}</p>
                   </div>
-                  <div className="text-right text-sm">
+                  <div className="flex min-w-0 items-baseline justify-between gap-3 text-sm sm:block sm:max-w-[50%] sm:text-right">
                     {bail ? (
                       <>
                         <p className="truncate">{bail.biens?.nom}</p>
-                        <p className="chiffres text-texte-doux">{formaterMontant(bail.loyer_mensuel)}</p>
+                        <p className="chiffres shrink-0 whitespace-nowrap text-texte-doux">{formaterMontant(bail.loyer_mensuel)}</p>
                       </>
                     ) : (
                       <p className="text-texte-doux">Sans bail en cours</p>

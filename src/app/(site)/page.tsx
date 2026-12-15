@@ -197,17 +197,17 @@ export default function Accueil() {
           <table className="w-full text-left text-sm">
             <tbody className="divide-y divide-bordure">
               <tr>
-                <th scope="row" className="px-5 py-4 font-semibold">{plans.gratuit.nom}</th>
+                <th scope="row" className="px-3 py-4 font-semibold sm:px-5">{plans.gratuit.nom}</th>
                 <td className="px-3 py-4 text-texte-doux">Jusqu&apos;à {plans.gratuit.limiteBiens} biens</td>
-                <td className="chiffres px-5 py-4 text-right font-medium">Gratuit</td>
+                <td className="chiffres px-3 py-4 text-right font-medium sm:px-5">Gratuit</td>
               </tr>
               <tr className="bg-accent-doux">
-                <th scope="row" className="px-5 py-4 font-semibold text-accent">{plans.pro.nom}</th>
+                <th scope="row" className="px-3 py-4 font-semibold sm:px-5 text-accent">{plans.pro.nom}</th>
                 <td className="px-3 py-4">Jusqu&apos;à {plans.pro.limiteBiens} biens</td>
-                <td className="chiffres px-5 py-4 text-right font-medium">{formaterMontant(plans.pro.prix)} / mois</td>
+                <td className="chiffres px-3 py-4 text-right font-medium sm:px-5">{formaterMontant(plans.pro.prix)} / mois</td>
               </tr>
               <tr>
-                <th scope="row" className="px-5 py-4 font-semibold">{planSurDemande.nom}</th>
+                <th scope="row" className="px-3 py-4 font-semibold sm:px-5">{planSurDemande.nom}</th>
                 <td className="px-3 py-4 text-texte-doux">Jusqu&apos;à {planSurDemande.limiteBiens} biens</td>
                 <td className="px-5 py-4 text-right font-medium">Sur demande</td>
               </tr>
