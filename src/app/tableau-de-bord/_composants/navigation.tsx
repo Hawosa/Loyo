@@ -11,6 +11,8 @@ const icones = {
   locataires: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM5 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5",
   proprietaires:
     "M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2.5 19c.6-3 2.8-4.8 5.5-4.8S12.9 16 13.5 19M16 11a3 3 0 1 0 0-6M17 14.3c2.3.4 4 2.1 4.5 4.7",
+  parametres:
+    "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM19.4 13.5l1.6 1.2-2 3.4-1.9-.7a7 7 0 0 1-1.7 1l-.3 2h-4l-.3-2a7 7 0 0 1-1.7-1l-1.9.7-2-3.4 1.6-1.2a7 7 0 0 1 0-3L3 9.3l2-3.4 1.9.7a7 7 0 0 1 1.7-1l.3-2h4l.3 2a7 7 0 0 1 1.7 1l1.9-.7 2 3.4-1.6 1.2a7 7 0 0 1 0 3Z",
 };
 
 /** Menu regroupé par métier : pilotage, patrimoine, location. */
@@ -24,6 +26,7 @@ const groupes: { titre: string; onglets: Onglet[] }[] = [
     ],
   },
   { titre: "Location", onglets: [{ href: "/tableau-de-bord/locataires", libelle: "Locataires", icone: icones.locataires }] },
+  { titre: "Agence", onglets: [{ href: "/tableau-de-bord/parametres", libelle: "Paramètres", icone: icones.parametres }] },
 ];
 
 /** Ordre de la barre du bas sur téléphone (inchangé). */

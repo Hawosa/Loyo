@@ -18,7 +18,7 @@ export const metadata: Metadata = { title: "Propriétaire" };
 export default async function PageProprietaire({ params }: PageProps<"/tableau-de-bord/proprietaires/[id]">) {
   const { id } = await params;
   if (!estUuid(id)) notFound();
-  const { supabase, nomAgence } = await lireProfil();
+  const { supabase, nomAgence, whatsappAgence } = await lireProfil();
   const [{ data: p }, { data: biens }] = await Promise.all([
     supabase.from("proprietaires").select("*").eq("id", id).maybeSingle(),
     supabase.from("biens").select("id, nom, quartier").eq("proprietaire_id", id).order("nom"),
@@ -28,7 +28,9 @@ export default async function PageProprietaire({ params }: PageProps<"/tableau-d
   const lien = `${await origineSite()}/rapport/${p.jeton_rapport}`;
   const wa = lienWhatsApp(
     p.telephone,
-    `Bonjour ${prenomDe(p.nom_complet)}, voici le suivi des loyers de vos biens, mis à jour en continu : ${lien} ${nomAgence}`,
+    `Bonjour ${prenomDe(p.nom_complet)}, voici le suivi des loyers de vos biens, mis à jour en continu : ${lien}${
+      whatsappAgence ? ` Pour toute question, écrivez-nous au ${formaterTelephone(whatsappAgence).replace(/\u00a0/g, " ")}.` : ""
+    } ${nomAgence}`,
   );
 
   return (

@@ -63,8 +63,13 @@ export function messageRelance(p: {
   montant: number;
   bien: string;
   agence: string;
+  /** Numéro WhatsApp de l'agence, s'il est renseigné dans « Paramètres ». */
+  telephoneAgence?: string | null;
 }): string {
-  return `Bonjour ${p.prenom}, votre loyer de ${nomDuMois(p.mois)} (${formaterMontant(p.montant)}) pour ${p.bien} n'est pas encore réglé. Merci de nous contacter. ${p.agence}`;
+  const contact = p.telephoneAgence
+    ? `Merci de nous contacter au ${formaterTelephone(p.telephoneAgence).replace(/\u00a0/g, " ")}.`
+    : "Merci de nous contacter.";
+  return `Bonjour ${p.prenom}, votre loyer de ${nomDuMois(p.mois)} (${formaterMontant(p.montant)}) pour ${p.bien} n'est pas encore réglé. ${contact} ${p.agence}`;
 }
 
 /** Prénom = premier mot du nom complet. */

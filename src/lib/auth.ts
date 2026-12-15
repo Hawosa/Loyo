@@ -13,12 +13,12 @@ export async function exigerUtilisateur() {
   return { supabase, utilisateur: data.user };
 }
 
-/** Profil de l'agence (nom, plan). */
+/** Profil de l'agence (nom, plan, numéro WhatsApp). */
 export async function lireProfil() {
   const { supabase, utilisateur } = await exigerUtilisateur();
   const { data } = await supabase
     .from("profils")
-    .select("nom_agence, plan")
+    .select("*")
     .eq("user_id", utilisateur.id)
     .maybeSingle();
   return {
@@ -26,5 +26,8 @@ export async function lireProfil() {
     utilisateur,
     nomAgence: data?.nom_agence ?? "Mon agence",
     plan: data?.plan ?? "gratuit",
+    nomAgenceSaisi: data?.nom_agence ?? null,
+    // Numéro WhatsApp de l'agence (« +221771234567 »), ou null s'il n'est pas encore saisi.
+    whatsappAgence: data?.whatsapp_agence ?? null,
   };
 }
