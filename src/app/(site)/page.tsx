@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { VisuelImmobilier } from "@/components/visuel-immobilier";
-import { visuels } from "@/config/visuels";
+import { galerie, visuels } from "@/config/visuels";
 import { BadgeStatut } from "@/components/ui/badge-statut";
 import { bouton } from "@/components/ui/classes";
 import { plans, planSurDemande } from "@/config/site";
@@ -70,32 +70,65 @@ const faq = [
 export default function Accueil() {
   return (
     <main>
-      {/* Ouverture */}
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 lg:grid-cols-[1.1fr_1fr] lg:pt-20">
-        <div>
-          <h1 className="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+      {/* Ouverture : grande photo d'immeuble, façon agence immobilière */}
+      <section className="relative isolate overflow-hidden bg-nav-fond">
+        <div className="absolute inset-0 -z-10">
+          <VisuelImmobilier
+            visuel={visuels.accueil && { ...visuels.accueil, credit: undefined }}
+            className="h-full [&_img]:object-[50%_35%]"
+            sizes="100vw"
+            priorite
+          />
+        </div>
+        <div className="absolute inset-0 -z-10 bg-voile/55" aria-hidden="true" />
+        {visuels.accueil?.credit ? (
+          <p className="absolute top-0 right-0 m-2 text-[10px] text-nav-actif/70">{visuels.accueil.credit}</p>
+        ) : null}
+        <div className="mx-auto flex min-h-[78svh] max-w-6xl flex-col justify-end px-5 pt-24 pb-14 sm:pb-20">
+          <p className="text-xs font-medium tracking-[0.25em] text-or uppercase">Gestion locative · Dakar</p>
+          <span className="mt-4 block h-px w-16 bg-or" aria-hidden="true" />
+          <h1 className="mt-6 max-w-3xl font-serif text-4xl leading-tight font-medium text-nav-actif sm:text-6xl">
             Chaque matin, tu sais qui n&apos;a pas payé.
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-texte-doux">
+          <p className="mt-5 max-w-xl text-lg text-nav-actif/85">
             Sall Immobilier montre les loyers en retard en dix secondes, relance le locataire en un clic sur WhatsApp et envoie le
             rapport au propriétaire, même s&apos;il vit à l&apos;étranger.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/inscription" className={bouton.principal}>
+            <Link href="/inscription" className={bouton.secondaire}>
               Créer mon agence gratuitement
             </Link>
-            <Link href="/tarifs" className={bouton.secondaire}>
+            <Link
+              href="/tarifs"
+              className="inline-flex min-h-11 items-center justify-center rounded-md border border-nav-actif/60 px-4 text-sm font-medium text-nav-actif transition-colors hover:bg-nav-actif/10"
+            >
               Voir les tarifs
             </Link>
           </div>
-          <p className="mt-4 text-sm text-texte-doux">Gratuit jusqu&apos;à 5 biens. Sans carte bancaire.</p>
+          <p className="mt-4 text-sm text-nav-actif/75">Gratuit jusqu&apos;à 5 biens. Sans carte bancaire.</p>
         </div>
-        <VisuelImmobilier
-          visuel={visuels.accueil}
-          className="aspect-[4/5] w-full rounded-lg border border-or/60 sm:aspect-[4/3] lg:aspect-[4/5]"
-          sizes="(min-width: 1024px) 45vw, 100vw"
-          priorite
-        />
+      </section>
+
+      {/* Galerie : les biens gérés */}
+      <section className="mx-auto max-w-6xl px-5 py-16">
+        <p className="text-xs font-medium tracking-[0.25em] text-or-texte uppercase">Votre patrimoine en gestion</p>
+        <h2 className="mt-3 max-w-2xl font-serif text-3xl font-medium tracking-tight sm:text-4xl">
+          Immeubles, villas, appartements : un seul registre
+        </h2>
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {galerie.map((g) => (
+            <li key={g.titre} className="group">
+              <VisuelImmobilier
+                visuel={g.visuel}
+                className="aspect-[3/4] rounded-lg border border-bordure"
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+              />
+              <h3 className="mt-4 font-serif text-xl font-medium">{g.titre}</h3>
+              <span className="mt-2 block h-px w-10 bg-or" aria-hidden="true" />
+              <p className="mt-3 text-sm text-texte-doux">{g.texte}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Avant / après */}
