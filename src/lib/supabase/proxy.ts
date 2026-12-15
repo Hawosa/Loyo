@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/lib/database.types";
 
-const ROUTES_PROTEGEES = ["/tableau-de-bord"];
+const ROUTES_PROTEGEES = ["/tableau-de-bord", "/nouveau-mot-de-passe"];
 const ROUTES_INVITE = ["/connexion", "/inscription"];
 
 export async function rafraichirSession(requete: NextRequest) {
