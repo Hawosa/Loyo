@@ -213,6 +213,41 @@ export type Database = {
           },
         ];
       };
+      photos_biens: {
+        Row: {
+          bien_id: string;
+          chemin: string;
+          cree_le: string;
+          id: string;
+          principale: boolean;
+          user_id: string;
+        };
+        Insert: {
+          bien_id: string;
+          chemin: string;
+          cree_le?: string;
+          id?: string;
+          principale?: boolean;
+          user_id?: string;
+        };
+        Update: {
+          bien_id?: string;
+          chemin?: string;
+          cree_le?: string;
+          id?: string;
+          principale?: boolean;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "photos_biens_bien_id_user_id_fkey";
+            columns: ["bien_id", "user_id"];
+            isOneToOne: false;
+            referencedRelation: "biens";
+            referencedColumns: ["id", "user_id"];
+          },
+        ];
+      };
       profils: {
         Row: {
           cree_le: string;

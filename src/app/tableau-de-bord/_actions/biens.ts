@@ -7,6 +7,7 @@ import { planDe } from "@/config/site";
 import { VILLE_PAR_DEFAUT } from "@/config/villes";
 import { TYPES_BIEN, type EtatAction } from "@/lib/types";
 import { aujourdhui } from "@/lib/format";
+import { SEAU_PHOTOS } from "@/lib/photos";
 import {
   choix,
   date,
@@ -87,6 +88,10 @@ export async function supprimerBien(_: EtatAction, fd: FormData): Promise<EtatAc
   if (count) {
     return { ok: false, message: "Impossible : ce bien a un bail en cours. Termine d'abord le bail." };
   }
+  // Les fichiers photos s'effacent AVANT le bien : les règles du stockage
+  // vérifient que le bien existe encore. Les fiches photos partent avec le bien.
+  const { data: photos } = await supabase.from("photos_biens").select("chemin").eq("bien_id", id);
+  if (photos?.length) await supabase.storage.from(SEAU_PHOTOS).remove(photos.map((p) => p.chemin));
   const { error } = await supabase.from("biens").delete().eq("id", id);
   if (error) return { ok: false, message: messageErreurBase(error.code) };
   revalidatePath("/tableau-de-bord", "layout");

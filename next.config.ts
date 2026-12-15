@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    // Envoi des photos des biens : elles sont réduites dans le navigateur
+    // (~400 Ko chacune) ; 4 Mo laisse la place à plusieurs photos par envoi.
+    serverActions: { bodySizeLimit: "4mb" },
+  },
   turbopack: {
     rules: {
       "*.css": {

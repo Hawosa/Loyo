@@ -175,10 +175,12 @@ Toutes : `set search_path = ''`, noms qualifiés (`public.…`), paramètres vé
 
 ## 6. Plan des migrations
 
+> **Mise à jour du 15/12/2026** : le numéro `0003` a été pris par `0003_photos_biens` (photos des biens, espace de stockage privé). Les migrations ci‑dessous gardent leur ordre et seront numérotées à partir de `0004` au moment de leur écriture. La table `photos_biens` suit les mêmes règles que les tables métier : elle recevra `agence_id` dans la migration « agence_id métier », et les règles du stockage passeront de « le bien m'appartient » à « j'ai la permission sur l'agence du bien ». Les fichiers sont rangés par bien (`<bien_id>/<photo>.jpg`), donc **aucun fichier ne sera déplacé**.
+
 | Migration | Contenu | Risque |
 |---|---|---|
 | `0003_agences_et_membres` | `plans`, `agences`, `membres_agence`, `invitations_agence`, `historique_roles`, `a_la_permission` ; une agence par profil existant, son utilisateur devient OWNER ; nouveau trigger d'inscription | Faible (ajouts) |
-| `0004_agence_id_metier` | Ajout de `agence_id` sur les 6 tables, remplissage depuis `user_id`, nouvelles contraintes composées, nouvelles colonnes (commune, référence, caution…), extension des types et moyens, nouvelles politiques RLS, suppression des anciennes, `on delete restrict` | **Élevé** : testée deux fois sur le projet de test avec une copie des données |
+| `0004_agence_id_metier` | Ajout de `agence_id` sur les 6 tables (+ `photos_biens`), remplissage depuis `user_id`, nouvelles contraintes composées, nouvelles colonnes (commune, référence, caution…), extension des types et moyens, nouvelles politiques RLS, suppression des anciennes, `on delete restrict` | **Élevé** : testée deux fois sur le projet de test avec une copie des données |
 | `0005_paiements_tracables` | Contre‑écritures, retrait de `UPDATE`/`DELETE`, fonctions d'encaissement et d'annulation | Moyen |
 | `0006_jetons_rapports` | Table des jetons hachés, migration des jetons existants (hachés), nouvelle fonction de rapport | Moyen (les anciens liens continuent de fonctionner jusqu'à expiration) |
 | `0007_journal` | Journal d'activité + triggers | Faible |

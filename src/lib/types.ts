@@ -11,6 +11,7 @@ export type Locataire = T["locataires"]["Row"];
 export type Bail = T["baux"]["Row"];
 export type Echeance = T["echeances"]["Row"];
 export type PaiementLoyer = T["paiements_loyer"]["Row"];
+export type PhotoBien = T["photos_biens"]["Row"];
 export type VueEcheance = Database["public"]["Views"]["vue_echeances"]["Row"];
 export type LigneRapport =
   Database["public"]["Functions"]["rapport_proprietaire"]["Returns"][number];
