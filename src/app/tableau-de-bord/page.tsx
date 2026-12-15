@@ -90,7 +90,7 @@ export default async function PageCeMois({ searchParams }: PageProps<"/tableau-d
         <div className={`${carte} px-6 py-12 text-center`}>
           <h2 className="text-lg font-semibold">Ton tableau des loyers est vide</h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-texte-doux">
-            Ajoute un bien, mets-le en location, et Loyo te montrera chaque mois qui a payé et qui est en retard. Tu
+            Ajoute un bien, mets-le en location, et Sall Immobilier te montrera chaque mois qui a payé et qui est en retard. Tu
             peux aussi charger une agence d&apos;exemple pour faire le tour en deux minutes.
           </p>
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:items-start">
@@ -124,15 +124,15 @@ export default async function PageCeMois({ searchParams }: PageProps<"/tableau-d
       <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-bordure bg-bordure lg:grid-cols-4">
         <div className="bg-surface p-4">
           <dt className="text-sm text-texte-doux">Attendu</dt>
-          <dd className="chiffres mt-1 text-lg font-semibold sm:text-xl">{formaterMontant(attendu)}</dd>
+          <dd className="chiffres mt-1 text-lg leading-tight font-semibold sm:text-xl">{formaterMontant(attendu, false)} <span className="text-sm font-medium">FCFA</span></dd>
         </div>
         <div className="bg-surface p-4">
           <dt className="text-sm text-texte-doux">Encaissé</dt>
-          <dd className="chiffres mt-1 text-lg font-semibold text-succes sm:text-xl">{formaterMontant(encaisse)}</dd>
+          <dd className="chiffres mt-1 text-lg leading-tight font-semibold text-succes sm:text-xl">{formaterMontant(encaisse, false)} <span className="text-sm font-medium">FCFA</span></dd>
         </div>
         <div className="bg-surface p-4">
           <dt className="text-sm text-texte-doux">En retard</dt>
-          <dd className="chiffres mt-1 text-lg font-semibold text-danger sm:text-xl">{formaterMontant(montantRetard)}</dd>
+          <dd className="chiffres mt-1 text-lg leading-tight font-semibold text-danger sm:text-xl">{formaterMontant(montantRetard, false)} <span className="text-sm font-medium">FCFA</span></dd>
           <dd className="text-sm text-texte-doux">
             {retards.length} locataire{retards.length > 1 ? "s" : ""}
           </dd>
@@ -146,8 +146,8 @@ export default async function PageCeMois({ searchParams }: PageProps<"/tableau-d
         </div>
       </dl>
 
-      <div className="mt-6 -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-        <nav aria-label="Filtrer les échéances" className="flex gap-2">
+      <div className="mt-6">
+        <nav aria-label="Filtrer les échéances" className="flex flex-wrap gap-2">
           {FILTRES.map((f) => {
             const est = f.id === filtre;
             const href = `/tableau-de-bord?mois=${mois.slice(0, 7)}${f.id !== "tout" ? `&filtre=${f.id}` : ""}`;
@@ -156,7 +156,7 @@ export default async function PageCeMois({ searchParams }: PageProps<"/tableau-d
                 key={f.id}
                 href={href}
                 aria-current={est ? "page" : undefined}
-                className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium ${
+                className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3.5 sm:px-4 text-sm font-medium ${
                   est ? "border-accent bg-accent-doux text-accent" : "border-bordure bg-surface text-texte-doux hover:text-texte"
                 }`}
               >

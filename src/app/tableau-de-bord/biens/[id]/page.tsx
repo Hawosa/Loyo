@@ -146,16 +146,23 @@ export default async function PageBien({ params }: PageProps<"/tableau-de-bord/b
         {historique?.length ? (
           <ul className="mt-3 divide-y divide-bordure">
             {historique.map((h) => (
-              <li key={h.id} className="flex items-center justify-between gap-3 px-5 py-3 text-sm">
-                <div className="min-w-0">
-                  <p className="font-medium capitalize">{nomDuMois(h.mois!)}</p>
-                  <p className="truncate text-texte-doux">{h.locataire_nom}</p>
+              <li key={h.id} className="px-5 py-3 text-sm sm:flex sm:items-center sm:justify-between sm:gap-3">
+                <div className="flex min-w-0 items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="font-medium capitalize">{nomDuMois(h.mois!)}</p>
+                    <p className="truncate text-texte-doux">{h.locataire_nom}</p>
+                  </div>
+                  <span className="shrink-0 sm:hidden">
+                    <BadgeStatut statut={h.statut} />
+                  </span>
                 </div>
-                <div className="flex items-center gap-3">
-                  <p className="chiffres text-right">
+                <div className="mt-1 flex items-center gap-3 sm:mt-0 sm:shrink-0">
+                  <p className="chiffres sm:text-right">
                     {formaterMontant(h.total_paye)} <span className="text-texte-doux">/ {formaterMontant(h.montant_du)}</span>
                   </p>
-                  <BadgeStatut statut={h.statut} />
+                  <span className="hidden sm:inline-flex">
+                    <BadgeStatut statut={h.statut} />
+                  </span>
                 </div>
               </li>
             ))}

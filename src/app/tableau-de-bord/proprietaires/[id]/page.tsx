@@ -74,9 +74,9 @@ export default async function PageProprietaire({ params }: PageProps<"/tableau-d
           <ul className="mt-3 divide-y divide-bordure text-sm">
             {biens.map((b) => (
               <li key={b.id} className="py-2">
-                <Link href={`/tableau-de-bord/biens/${b.id}`} className="flex min-h-11 items-center justify-between hover:underline">
-                  <span className="font-medium">{b.nom}</span>
-                  <span className="text-texte-doux">{b.quartier}</span>
+                <Link href={`/tableau-de-bord/biens/${b.id}`} className="flex min-h-11 items-center justify-between gap-3 hover:underline">
+                  <span className="min-w-0 font-medium">{b.nom}</span>
+                  <span className="shrink-0 text-right text-texte-doux">{b.quartier}</span>
                 </Link>
               </li>
             ))}

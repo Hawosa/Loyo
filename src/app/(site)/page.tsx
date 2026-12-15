@@ -49,11 +49,11 @@ const faq = [
     r: "Non. Son lien de rapport est secret, long de 64 caractères, et ne montre que ses biens. Tu peux le régénérer à tout moment : l'ancien lien cesse aussitôt de fonctionner.",
   },
   {
-    q: "Loyo envoie-t-il des messages WhatsApp à ma place ?",
-    r: "Non. Loyo prépare le message et ouvre WhatsApp sur ton téléphone. C'est toi qui envoies, depuis ton propre numéro.",
+    q: "Sall Immobilier envoie-t-il des messages WhatsApp à ma place ?",
+    r: "Non. Sall Immobilier prépare le message et ouvre WhatsApp sur ton téléphone. C'est toi qui envoies, depuis ton propre numéro.",
   },
   {
-    q: "Les locataires paient-ils dans Loyo ?",
+    q: "Les locataires paient-ils dans Sall Immobilier ?",
     r: "Pas pour l'instant. Tu enregistres les paiements reçus (espèces, Mobile Money, virement). Le paiement en ligne n'est pas prévu dans cette première version.",
   },
   {
@@ -72,12 +72,11 @@ export default function Accueil() {
       {/* Ouverture */}
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 lg:grid-cols-[1.1fr_1fr] lg:pt-20">
         <div>
-          <p className="text-sm font-medium text-accent">Pour les agences qui gèrent 30 à 200 logements</p>
-          <h1 className="mt-3 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+          <h1 className="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
             Chaque matin, tu sais qui n&apos;a pas payé.
           </h1>
           <p className="mt-5 max-w-xl text-lg text-texte-doux">
-            Loyo montre les loyers en retard en dix secondes, relance le locataire en un clic sur WhatsApp et envoie le
+            Sall Immobilier montre les loyers en retard en dix secondes, relance le locataire en un clic sur WhatsApp et envoie le
             rapport au propriétaire, même s&apos;il vit à l&apos;étranger.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -112,7 +111,7 @@ export default function Accueil() {
               </ul>
             </div>
             <div className="md:pl-10">
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-accent">Avec Loyo</h3>
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-accent">Avec Sall Immobilier</h3>
               <ul className="mt-4 space-y-4">
                 {apres.map((t) => (
                   <li key={t} className="flex gap-3">
@@ -128,7 +127,7 @@ export default function Accueil() {
 
       {/* Trois fonctions, trois situations */}
       <section className="mx-auto max-w-6xl px-5 py-16">
-        <h2 className="max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">Une semaine à l&apos;agence, avec Loyo</h2>
+        <h2 className="max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">Une semaine à l&apos;agence, avec Sall Immobilier</h2>
         <ol className="mt-10 space-y-10">
           {situations.map((s, i) => (
             <li key={s.titre} className="grid gap-3 border-l-2 border-bordure pl-6 md:grid-cols-[180px_1fr] md:gap-10 md:border-l-0 md:pl-0">
@@ -197,17 +196,17 @@ export default function Accueil() {
           <table className="w-full text-left text-sm">
             <tbody className="divide-y divide-bordure">
               <tr>
-                <th scope="row" className="px-5 py-4 font-semibold">{plans.gratuit.nom}</th>
+                <th scope="row" className="px-3 py-4 font-semibold sm:px-5">{plans.gratuit.nom}</th>
                 <td className="px-3 py-4 text-texte-doux">Jusqu&apos;à {plans.gratuit.limiteBiens} biens</td>
-                <td className="chiffres px-5 py-4 text-right font-medium">Gratuit</td>
+                <td className="chiffres px-3 py-4 text-right font-medium sm:px-5">Gratuit</td>
               </tr>
               <tr className="bg-accent-doux">
-                <th scope="row" className="px-5 py-4 font-semibold text-accent">{plans.pro.nom}</th>
+                <th scope="row" className="px-3 py-4 font-semibold sm:px-5 text-accent">{plans.pro.nom}</th>
                 <td className="px-3 py-4">Jusqu&apos;à {plans.pro.limiteBiens} biens</td>
-                <td className="chiffres px-5 py-4 text-right font-medium">{formaterMontant(plans.pro.prix)} / mois</td>
+                <td className="chiffres px-3 py-4 text-right font-medium sm:px-5">{formaterMontant(plans.pro.prix)} / mois</td>
               </tr>
               <tr>
-                <th scope="row" className="px-5 py-4 font-semibold">{planSurDemande.nom}</th>
+                <th scope="row" className="px-3 py-4 font-semibold sm:px-5">{planSurDemande.nom}</th>
                 <td className="px-3 py-4 text-texte-doux">Jusqu&apos;à {planSurDemande.limiteBiens} biens</td>
                 <td className="px-5 py-4 text-right font-medium">Sur demande</td>
               </tr>
