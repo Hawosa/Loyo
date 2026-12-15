@@ -2,7 +2,7 @@
 
 /* ─────────────────────────────────────────────
    Loyo · jetons de couleur
-   Un seul accent (bleu pétrole) + neutres chauds.
+   Un seul accent (bleu nuit) + neutres chauds.
    Contrastes AA mesurés : voir docs/design.md
    ───────────────────────────────────────────── */
 :root {
@@ -13,9 +13,9 @@
   --bordure-forte: #cfc8bd;
   --texte: #1c1a17;
   --texte-doux: #5e5850;
-  --accent: #0e5a6b;
-  --accent-survol: #0b4855;
-  --accent-doux: #e3eff1;
+  --accent: #1e3a8a;
+  --accent-survol: #172e6e;
+  --accent-doux: #e6ebf7;
   --sur-accent: #ffffff;
   --succes: #1d6b3a;
   --succes-doux: #e4f2e8;
@@ -23,7 +23,7 @@
   --alerte-doux: #fbefd9;
   --danger: #b42318;
   --danger-doux: #fce8e6;
-  --anneau: #0e5a6b;
+  --anneau: #1e3a8a;
   color-scheme: light;
 }
 
@@ -36,17 +36,17 @@
     --bordure-forte: #4a453e;
     --texte: #f2efea;
     --texte-doux: #aba49b;
-    --accent: #5cbacd;
-    --accent-survol: #7ccadb;
-    --accent-doux: #13353c;
-    --sur-accent: #0a1e23;
+    --accent: #93a9f2;
+    --accent-survol: #b0c0f5;
+    --accent-doux: #1a2444;
+    --sur-accent: #0b1433;
     --succes: #63c585;
     --succes-doux: #16301f;
     --alerte: #e6b655;
     --alerte-doux: #3a2b0f;
     --danger: #f2857a;
     --danger-doux: #3e1b17;
-    --anneau: #5cbacd;
+    --anneau: #93a9f2;
     color-scheme: dark;
   }
 }
