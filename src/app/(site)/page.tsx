@@ -72,8 +72,7 @@ export default function Accueil() {
       {/* Ouverture */}
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 lg:grid-cols-[1.1fr_1fr] lg:pt-20">
         <div>
-          <p className="text-sm font-medium text-accent">Pour les agences qui gèrent 30 à 200 logements</p>
-          <h1 className="mt-3 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+          <h1 className="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
             Chaque matin, tu sais qui n&apos;a pas payé.
           </h1>
           <p className="mt-5 max-w-xl text-lg text-texte-doux">

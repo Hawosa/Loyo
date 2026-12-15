@@ -2,7 +2,7 @@ export const site = {
   nom: "Loyo",
   slogan: "Les loyers de ton agence, sous contrôle",
   description:
-    "Loyo montre chaque matin qui n'a pas payé, relance en un clic sur WhatsApp et envoie le rapport au propriétaire. Pour les agences qui gèrent 30 à 200 logements.",
+    "Loyo montre chaque matin qui n'a pas payé, relance en un clic sur WhatsApp et envoie le rapport au propriétaire.",
   pays: "Côte d'Ivoire",
   devise: "FCFA",
   contact: "[À COMPLÉTER]",
