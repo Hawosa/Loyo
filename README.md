@@ -1,6 +1,6 @@
 # Loyo
 
-Le suivi des loyers pour les agences immobilières (Abidjan, Douala, Kinshasa).
+Le suivi des loyers pour les agences immobilières au Sénégal (Dakar et toutes les régions).
 
 ## Démarrer
 1. `npm install`

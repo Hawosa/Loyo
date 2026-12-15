@@ -3,7 +3,7 @@ export const site = {
   slogan: "Les loyers de ton agence, sous contrôle",
   description:
     "Sall Immobilier montre chaque matin qui n'a pas payé, relance en un clic sur WhatsApp et envoie le rapport au propriétaire.",
-  pays: "Côte d'Ivoire",
+  pays: "Sénégal",
   devise: "FCFA",
   contact: "[À COMPLÉTER]",
   adresse: "[À COMPLÉTER]",

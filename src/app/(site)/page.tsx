@@ -162,11 +162,11 @@ export default function Accueil() {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 lg:grid-cols-2">
           <div className="order-2 rounded-xl border border-bordure bg-surface p-5 lg:order-1">
             <p className="text-xs text-texte-doux">Kaya Immo · rapport de décembre</p>
-            <p className="mt-1 font-semibold">Loyers de Aminata Koné</p>
+            <p className="mt-1 font-semibold">Loyers de Aminata Fall</p>
             <ul className="mt-4 divide-y divide-bordure text-sm">
               {[
-                ["Villa Les Palmiers", "Cocody", "payee"],
-                ["Appartement A2", "Riviera", "en_retard"],
+                ["Villa Les Palmiers", "Almadies", "payee"],
+                ["Appartement A2", "Mermoz", "en_retard"],
                 ["Bureau 302", "Plateau", "payee"],
               ].map(([nom, q, s]) => (
                 <li key={nom} className="flex items-center justify-between gap-3 py-2.5">
@@ -187,7 +187,7 @@ export default function Accueil() {
           <div className="order-1 lg:order-2">
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Le propriétaire à Paris voit ses loyers sans t&apos;appeler</h2>
             <p className="mt-4 text-texte-doux">
-              Beaucoup de propriétaires vivent loin d&apos;Abidjan. Plutôt que des captures d&apos;écran, tu leur envoies
+              Beaucoup de propriétaires vivent loin de Dakar. Plutôt que des captures d&apos;écran, tu leur envoies
               une fois un lien secret. Ils y voient leurs biens, le statut de chaque loyer du mois, le total dû et le
               total encaissé. Sans compte, sans mot de passe, lisible sur téléphone et imprimable.
             </p>

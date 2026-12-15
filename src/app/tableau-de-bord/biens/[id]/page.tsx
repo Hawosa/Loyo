@@ -113,8 +113,8 @@ export default async function PageBien({ params }: PageProps<"/tableau-de-bord/b
                   ]}
                 />
                 <div className="grid gap-4 rounded-lg bg-surface-2 p-4 sm:grid-cols-2">
-                  <Champ nom="nouveau_nom" libelle="Nom du nouveau locataire" placeholder="Ex. Adjoua Brou" />
-                  <Champ nom="nouveau_telephone" libelle="Téléphone WhatsApp" type="tel" placeholder="+225 07 00 00 00 01" />
+                  <Champ nom="nouveau_nom" libelle="Nom du nouveau locataire" placeholder="Ex. Mariama Sow" />
+                  <Champ nom="nouveau_telephone" libelle="Téléphone WhatsApp" type="tel" placeholder="77 123 45 67" />
                 </div>
                 <div className="grid gap-4 sm:grid-cols-3">
                   <Champ nom="loyer_mensuel" libelle="Loyer mensuel (FCFA)" inputMode="numeric" placeholder="150000" requis />

@@ -2,11 +2,11 @@ import { BadgeStatut } from "@/components/ui/badge-statut";
 import { formaterMontant } from "@/lib/format";
 
 const lignes = [
-  { nom: "Adjoua B.", bien: "Appt A2 · Riviera", montant: 200000, statut: "en_retard", action: true },
-  { nom: "Mamadou T.", bien: "Studio 4 · Riviera", montant: 75000, statut: "en_retard", action: true },
-  { nom: "Fatou D.", bien: "Appt B1 · Marcory", montant: 50000, statut: "partielle", action: true },
-  { nom: "Awa O.", bien: "Duplex · Angré", montant: 350000, statut: "a_venir", action: false },
-  { nom: "Christian A.", bien: "Villa · Cocody", montant: 450000, statut: "payee", action: false },
+  { nom: "Mariama S.", bien: "Appt A2 · Mermoz", montant: 200000, statut: "en_retard", action: true },
+  { nom: "Mamadou B.", bien: "Studio 4 · Sacré-Cœur", montant: 75000, statut: "en_retard", action: true },
+  { nom: "Fatou S.", bien: "Appt B1 · Point E", montant: 50000, statut: "partielle", action: true },
+  { nom: "Awa S.", bien: "Duplex · Ouakam", montant: 350000, statut: "a_venir", action: false },
+  { nom: "Christian G.", bien: "Villa · Almadies", montant: 450000, statut: "payee", action: false },
 ];
 
 /** Aperçu illustratif du tableau « Ce mois-ci » sur téléphone (données d'exemple). */

@@ -37,8 +37,9 @@ export function texte(
 }
 
 /**
- * Téléphone au format international « +2250700000001 ».
- * Accepte « 07 00 00 00 01 » (Côte d'Ivoire par défaut), « 00225… » ou « +33 6… ».
+ * Téléphone au format international « +221771234567 ».
+ * Accepte « 77 123 45 67 » (Sénégal par défaut : 9 chiffres commençant par 7 ou 3),
+ * « 00221… », « 221 77… » ou un numéro étranger commençant par « + » (« +33 6… »).
  */
 export function telephone(
   fd: FormData,
@@ -54,11 +55,11 @@ export function telephone(
   let n = v.replace(/[\s.\-()]/g, "");
   if (n.startsWith("00")) n = `+${n.slice(2)}`;
   if (!n.startsWith("+")) {
-    if (/^0\d{9}$/.test(n)) n = `+225${n}`;
+    if (/^[37]\d{8}$/.test(n)) n = `+221${n}`;
     else n = `+${n}`;
   }
   if (!/^\+[1-9]\d{7,14}$/.test(n)) {
-    e.ajouter(nom, "Numéro invalide. Exemple : +225 07 00 00 00 01");
+    e.ajouter(nom, "Numéro invalide. Exemple : 77 123 45 67 (Sénégal) ou +33 6 12 34 56 78.");
     return null;
   }
   return n;
