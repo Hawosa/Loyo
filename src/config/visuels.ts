@@ -4,7 +4,8 @@
  * l'emplacement affiche un décor graphique vert profond et or.
  *
  * Photos libres sous licence Unsplash (https://unsplash.com/license) :
- * usage commercial autorisé, crédit non obligatoire mais donné ici.
+ * usage commercial autorisé, crédit non obligatoire. Le crédit n'est pas
+ * affiché sur le site (choix du 15/12/2026) ; il reste noté ici.
  * - accueil   : Elijah (@alelijah), Dakar, Sénégal — https://unsplash.com/photos/j_3K5I-GF6I
  * - connexion : Jonathan Borba (@jonathanborba) — https://unsplash.com/photos/yS4-e5z0mIo
  * - bienvenue : Luis J. Corniel (@luisjcorniel) — https://unsplash.com/photos/bJGBQj5cf6w

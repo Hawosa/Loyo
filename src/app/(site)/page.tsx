@@ -74,16 +74,13 @@ export default function Accueil() {
       <section className="relative isolate overflow-hidden bg-nav-fond">
         <div className="absolute inset-0 -z-10">
           <VisuelImmobilier
-            visuel={visuels.accueil && { ...visuels.accueil, credit: undefined }}
+            visuel={visuels.accueil}
             className="h-full [&_img]:object-[50%_35%]"
             sizes="100vw"
             priorite
           />
         </div>
         <div className="absolute inset-0 -z-10 bg-voile/55" aria-hidden="true" />
-        {visuels.accueil?.credit ? (
-          <p className="absolute top-0 right-0 m-2 text-[10px] text-nav-actif/70">{visuels.accueil.credit}</p>
-        ) : null}
         <div className="mx-auto flex min-h-[78svh] max-w-6xl flex-col justify-end px-5 pt-24 pb-14 sm:pb-20">
           <p className="text-xs font-medium tracking-[0.25em] text-or uppercase">Gestion locative · Dakar</p>
           <span className="mt-4 block h-px w-16 bg-or" aria-hidden="true" />
