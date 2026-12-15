@@ -90,7 +90,7 @@ export default async function PageCeMois({ searchParams }: PageProps<"/tableau-d
         <div className={`${carte} px-6 py-12 text-center`}>
           <h2 className="text-lg font-semibold">Ton tableau des loyers est vide</h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-texte-doux">
-            Ajoute un bien, mets-le en location, et Loyo te montrera chaque mois qui a payé et qui est en retard. Tu
+            Ajoute un bien, mets-le en location, et Sall Immobilier te montrera chaque mois qui a payé et qui est en retard. Tu
             peux aussi charger une agence d&apos;exemple pour faire le tour en deux minutes.
           </p>
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:items-start">

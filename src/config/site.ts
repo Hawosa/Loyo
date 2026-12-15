@@ -1,8 +1,8 @@
 export const site = {
-  nom: "Loyo",
+  nom: "Sall Immobilier",
   slogan: "Les loyers de ton agence, sous contrôle",
   description:
-    "Loyo montre chaque matin qui n'a pas payé, relance en un clic sur WhatsApp et envoie le rapport au propriétaire.",
+    "Sall Immobilier montre chaque matin qui n'a pas payé, relance en un clic sur WhatsApp et envoie le rapport au propriétaire.",
   pays: "Côte d'Ivoire",
   devise: "FCFA",
   contact: "[À COMPLÉTER]",
@@ -16,7 +16,7 @@ export const plans = {
     nom: "Découverte",
     prix: 0,
     limiteBiens: 5,
-    description: "Pour essayer Loyo sur quelques logements.",
+    description: "Pour essayer Sall Immobilier sur quelques logements.",
   },
   pro: {
     id: "pro",

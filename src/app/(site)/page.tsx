@@ -49,11 +49,11 @@ const faq = [
     r: "Non. Son lien de rapport est secret, long de 64 caractères, et ne montre que ses biens. Tu peux le régénérer à tout moment : l'ancien lien cesse aussitôt de fonctionner.",
   },
   {
-    q: "Loyo envoie-t-il des messages WhatsApp à ma place ?",
-    r: "Non. Loyo prépare le message et ouvre WhatsApp sur ton téléphone. C'est toi qui envoies, depuis ton propre numéro.",
+    q: "Sall Immobilier envoie-t-il des messages WhatsApp à ma place ?",
+    r: "Non. Sall Immobilier prépare le message et ouvre WhatsApp sur ton téléphone. C'est toi qui envoies, depuis ton propre numéro.",
   },
   {
-    q: "Les locataires paient-ils dans Loyo ?",
+    q: "Les locataires paient-ils dans Sall Immobilier ?",
     r: "Pas pour l'instant. Tu enregistres les paiements reçus (espèces, Mobile Money, virement). Le paiement en ligne n'est pas prévu dans cette première version.",
   },
   {
@@ -76,7 +76,7 @@ export default function Accueil() {
             Chaque matin, tu sais qui n&apos;a pas payé.
           </h1>
           <p className="mt-5 max-w-xl text-lg text-texte-doux">
-            Loyo montre les loyers en retard en dix secondes, relance le locataire en un clic sur WhatsApp et envoie le
+            Sall Immobilier montre les loyers en retard en dix secondes, relance le locataire en un clic sur WhatsApp et envoie le
             rapport au propriétaire, même s&apos;il vit à l&apos;étranger.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -111,7 +111,7 @@ export default function Accueil() {
               </ul>
             </div>
             <div className="md:pl-10">
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-accent">Avec Loyo</h3>
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-accent">Avec Sall Immobilier</h3>
               <ul className="mt-4 space-y-4">
                 {apres.map((t) => (
                   <li key={t} className="flex gap-3">
@@ -127,7 +127,7 @@ export default function Accueil() {
 
       {/* Trois fonctions, trois situations */}
       <section className="mx-auto max-w-6xl px-5 py-16">
-        <h2 className="max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">Une semaine à l&apos;agence, avec Loyo</h2>
+        <h2 className="max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">Une semaine à l&apos;agence, avec Sall Immobilier</h2>
         <ol className="mt-10 space-y-10">
           {situations.map((s, i) => (
             <li key={s.titre} className="grid gap-3 border-l-2 border-bordure pl-6 md:grid-cols-[180px_1fr] md:gap-10 md:border-l-0 md:pl-0">

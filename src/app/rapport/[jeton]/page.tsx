@@ -97,7 +97,7 @@ export default async function PageRapport({ params, searchParams }: PageProps<"/
       </section>
 
       <footer className="mt-8 text-center text-xs text-texte-doux">
-        Rapport tenu à jour par {agence_nom ?? "votre agence"} avec Loyo. Ce lien est personnel : ne le partagez pas.
+        Rapport tenu à jour par {agence_nom ?? "votre agence"} avec Sall Immobilier. Ce lien est personnel : ne le partagez pas.
       </footer>
     </main>
   );
