@@ -40,7 +40,7 @@ export default async function LayoutTableauDeBord({ children }: LayoutProps<"/ta
             <Logo />
           </Link>
           <div className="flex items-center gap-1">
-            <span className="max-w-32 truncate text-sm text-texte-doux">{nomAgence}</span>
+            <span className="max-w-32 truncate text-sm text-texte-doux max-[400px]:hidden">{nomAgence}</span>
             <form action={deconnecter}>
               <button type="submit" className="min-h-11 rounded-lg px-3 text-sm text-texte-doux hover:bg-surface-2" aria-label="Se déconnecter">
                 Quitter

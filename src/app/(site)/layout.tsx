@@ -8,7 +8,7 @@ export default function LayoutSite({ children }: LayoutProps<"/">) {
     <>
       <header className="border-b border-bordure bg-fond">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-5">
-          <Link href="/" aria-label="Accueil Loyo">
+          <Link href="/" aria-label="Accueil Sall Immobilier">
             <Logo />
           </Link>
           <nav className="flex shrink-0 items-center gap-1 text-sm">
@@ -18,7 +18,7 @@ export default function LayoutSite({ children }: LayoutProps<"/">) {
             <Link href="/connexion" className={`${bouton.discret} max-sm:px-3`}>
               Connexion
             </Link>
-            <Link href="/inscription" className={`${bouton.principal} max-sm:px-3`}>
+            <Link href="/inscription" className={`${bouton.principal} max-sm:px-3 max-[400px]:hidden`}>
               Essayer
             </Link>
           </nav>
