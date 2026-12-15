@@ -44,6 +44,11 @@ export function VisuelImmobilier({
       ) : (
         <Facade />
       )}
+      {visuel?.credit ? (
+        <p className="absolute right-0 bottom-0 m-2 rounded-sm bg-nav-fond/70 px-1.5 py-0.5 text-[10px] leading-3 text-nav-actif">
+          {visuel.credit}
+        </p>
+      ) : null}
       {legende ? (
         <p className="absolute bottom-0 left-0 m-5 rounded-md bg-nav-fond/85 px-3 py-2 text-xs leading-4 text-nav-actif">{legende}</p>
       ) : null}
