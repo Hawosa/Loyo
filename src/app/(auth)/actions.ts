@@ -1,6 +1,7 @@
 "use server";
 
 import { origineSite as origine } from "@/lib/origine";
+import { exigerUtilisateur } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { creerClientServeur } from "@/lib/supabase/serveur";
 import { Erreurs, texte } from "@/lib/validation";
@@ -77,4 +78,51 @@ export async function deconnecter() {
   const supabase = await creerClientServeur();
   await supabase.auth.signOut();
   redirect("/");
+}
+
+/**
+ * Mot de passe oublié : Supabase envoie un lien de réinitialisation.
+ * Réponse identique que le compte existe ou non (on ne révèle pas qui est inscrit).
+ */
+export async function demanderNouveauMotDePasse(_: EtatAction, fd: FormData): Promise<EtatAction> {
+  const e = new Erreurs();
+  const email = lireEmail(fd, e);
+  if (!e.vide || !email) return { ok: false, erreurs: { email: "Saisissez une adresse e-mail valide." } };
+
+  const supabase = await creerClientServeur();
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${await origine()}/auth/callback?suivant=/nouveau-mot-de-passe`,
+  });
+  if (error?.status === 429) {
+    return { ok: false, message: "Trop de demandes. Réessayez dans quelques minutes." };
+  }
+  return {
+    ok: true,
+    message:
+      "Si un compte existe avec cette adresse, un e-mail vient de vous être envoyé. Ouvrez le lien qu'il contient (pensez à regarder dans les courriers indésirables).",
+  };
+}
+
+/** Enregistre le nouveau mot de passe (session ouverte par le lien reçu par e-mail). */
+export async function changerMotDePasse(_: EtatAction, fd: FormData): Promise<EtatAction> {
+  const { supabase } = await exigerUtilisateur();
+  const motDePasse = String(fd.get("mot_de_passe") ?? "");
+  const confirmation = String(fd.get("confirmation") ?? "");
+  const e = new Erreurs();
+  if (motDePasse.length < 8) e.ajouter("mot_de_passe", "8 caractères minimum.");
+  if (motDePasse.length > 72) e.ajouter("mot_de_passe", "72 caractères maximum.");
+  if (confirmation !== motDePasse) e.ajouter("confirmation", "Les deux mots de passe ne sont pas identiques.");
+  if (!e.vide) return e.etat("Vérifiez les champs en rouge.");
+
+  const { error } = await supabase.auth.updateUser({ password: motDePasse });
+  if (error) {
+    if (error.code === "weak_password") {
+      return { ok: false, erreurs: { mot_de_passe: "Mot de passe trop faible ou déjà divulgué. Choisissez-en un autre." } };
+    }
+    if (error.code === "same_password") {
+      return { ok: false, erreurs: { mot_de_passe: "Choisissez un mot de passe différent de l'ancien." } };
+    }
+    return { ok: false, message: "Le mot de passe n'a pas pu être changé. Redemandez un lien et réessayez." };
+  }
+  redirect("/tableau-de-bord");
 }
