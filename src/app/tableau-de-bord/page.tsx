@@ -17,6 +17,8 @@ import {
 import { EnTete } from "./_composants/en-tete";
 import { LigneEcheance, LigneEcheanceTableau, type DonneesLigne } from "./_composants/ligne-echeance";
 import { BoutonExemple } from "./_composants/bouton-exemple";
+import { VisuelImmobilier } from "@/components/visuel-immobilier";
+import { visuels } from "@/config/visuels";
 
 export const metadata: Metadata = { title: "Tableau de bord" };
 
@@ -141,7 +143,9 @@ export default async function PageTableauDeBord({ searchParams }: PageProps<"/ta
     return (
       <>
         <EnTete surtitre="Tableau de bord" titre="Bienvenue" sousTitre={nomAgence} />
-        <div className={`${carte} px-6 py-14 text-center`}>
+        <div className={`${carte} grid overflow-hidden md:grid-cols-[2fr_3fr]`}>
+          <VisuelImmobilier visuel={visuels.bienvenue} className="min-h-48 md:min-h-full" sizes="(min-width: 768px) 40vw, 100vw" />
+          <div className="px-6 py-12 text-center md:py-14">
           <h2 className="font-serif text-2xl font-medium">Votre registre des loyers est vide</h2>
           <p className="mx-auto mt-3 max-w-md text-texte-doux">
             Ajoutez un bien et mettez-le en location : Sall Immobilier vous montrera chaque mois qui a payé et qui est en
@@ -152,6 +156,7 @@ export default async function PageTableauDeBord({ searchParams }: PageProps<"/ta
               Ajouter mon premier bien
             </Link>
             <BoutonExemple />
+          </div>
           </div>
         </div>
       </>
