@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { exigerUtilisateur } from "@/lib/auth";
 import { planDe } from "@/config/site";
+import { VILLE_PAR_DEFAUT } from "@/config/villes";
 import { TYPES_BIEN, type EtatAction } from "@/lib/types";
 import { aujourdhui } from "@/lib/format";
 import {
@@ -25,7 +26,7 @@ function lire(fd: FormData, e: Erreurs) {
     type: choix(fd, "type", TYPES_BIEN, e, "un type de bien") ?? "appartement",
     quartier: texte(fd, "quartier", e, { max: 80, libelle: "Le quartier" }),
     adresse: texte(fd, "adresse", e, { max: 200, libelle: "L'adresse" }),
-    ville: texte(fd, "ville", e, { min: 2, max: 80, libelle: "La ville" }) ?? "Abidjan",
+    ville: texte(fd, "ville", e, { min: 2, max: 80, libelle: "La ville" }) ?? VILLE_PAR_DEFAUT,
   };
 }
 

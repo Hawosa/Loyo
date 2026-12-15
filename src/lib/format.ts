@@ -72,9 +72,15 @@ export function prenomDe(nomComplet: string | null | undefined): string {
   return (nomComplet ?? "").trim().split(/\s+/)[0] ?? "";
 }
 
-/** « +2250700000001 » → « +225 07 00 00 00 01 » pour l'affichage. */
+/** « +221771234567 » → « +221 77 123 45 67 » ; autres pays : groupes de 2 chiffres. */
 export function formaterTelephone(tel: string | null | undefined): string {
   if (!tel) return "";
+  // Sénégal : 2-3-2-2 (77 123 45 67). Espaces insécables : le numéro ne se coupe jamais.
+  const sn = tel.match(/^\+221(\d{2})(\d{3})(\d{2})(\d{2})$/);
+  if (sn) return ["+221", ...sn.slice(1)].join("\u00a0");
+  // France : +33 6 12 34 56 78.
+  const fr = tel.match(/^\+33(\d)(\d{8})$/);
+  if (fr) return `+33\u00a0${fr[1]}\u00a0${fr[2].replace(/(\d{2})(?=\d)/g, "$1\u00a0")}`;
   const m = tel.match(/^\+(225|221|237|243|33|1)(\d+)$/);
   if (!m) return tel;
   // Espaces insécables : le numéro ne se coupe jamais en fin de ligne sur téléphone.

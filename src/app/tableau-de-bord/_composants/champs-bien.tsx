@@ -1,5 +1,6 @@
 import { Champ, Selection } from "@/components/ui/formulaire";
 import type { Bien } from "@/lib/types";
+import { VILLE_PAR_DEFAUT, VILLES_SENEGAL } from "@/config/villes";
 
 export const LIBELLES_TYPE: Record<string, string> = {
   studio: "Studio",
@@ -18,7 +19,7 @@ export function ChampsBien({
 }) {
   return (
     <>
-      <Champ nom="nom" libelle="Nom du bien" placeholder="Ex. Appartement A2, Résidence Akwaba" defaut={bien?.nom} requis />
+      <Champ nom="nom" libelle="Nom du bien" placeholder="Ex. Appartement A2, Résidence Teranga" defaut={bien?.nom} requis />
       <div className="grid gap-4 sm:grid-cols-2">
         <Selection
           nom="proprietaire_id"
@@ -35,10 +36,23 @@ export function ChampsBien({
         />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Champ nom="quartier" libelle="Quartier" placeholder="Ex. Cocody" defaut={bien?.quartier} />
-        <Champ nom="ville" libelle="Ville" defaut={bien?.ville ?? "Abidjan"} requis />
+        <Champ nom="quartier" libelle="Quartier" placeholder="Ex. Mermoz, Almadies, Sacré-Cœur" defaut={bien?.quartier} />
+        <Champ
+          nom="ville"
+          libelle="Ville"
+          defaut={bien?.ville ?? VILLE_PAR_DEFAUT}
+          list="villes-senegal"
+          autoComplete="off"
+          aide="Choisissez dans la liste ou saisissez une autre ville."
+          requis
+        />
+        <datalist id="villes-senegal">
+          {VILLES_SENEGAL.map((v) => (
+            <option key={v} value={v} />
+          ))}
+        </datalist>
       </div>
-      <Champ nom="adresse" libelle="Adresse ou repère" placeholder="Ex. Riviera 3, près de la pharmacie" defaut={bien?.adresse} />
+      <Champ nom="adresse" libelle="Adresse ou repère" placeholder="Ex. Rue 10, près de la pharmacie" defaut={bien?.adresse} />
     </>
   );
 }

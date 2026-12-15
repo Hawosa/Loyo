@@ -23,8 +23,8 @@ export default async function PageLocataires() {
       <details className={`${carte} mb-4 p-5`} open={!locataires?.length}>
         <summary className="flex min-h-11 cursor-pointer items-center font-semibold">Ajouter un locataire</summary>
         <Formulaire action={creerLocataire} reinitialiser className="mt-3 grid gap-4 sm:grid-cols-3 sm:items-start">
-          <Champ nom="nom_complet" libelle="Nom complet" placeholder="Ex. Adjoua Brou" requis />
-          <Champ nom="telephone" libelle="Téléphone WhatsApp" type="tel" placeholder="+225 07 00 00 00 01" requis aide="Sans +, on ajoute +225." />
+          <Champ nom="nom_complet" libelle="Nom complet" placeholder="Ex. Mariama Sow" requis />
+          <Champ nom="telephone" libelle="Téléphone WhatsApp" type="tel" placeholder="77 123 45 67" requis aide="Numéro sénégalais : +221 ajouté automatiquement. Autre pays : commencez par +." />
           <div className="sm:pt-7">
             <BoutonEnvoi className="w-full">Ajouter</BoutonEnvoi>
           </div>

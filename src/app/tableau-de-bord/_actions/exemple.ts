@@ -21,13 +21,13 @@ export async function chargerExemple(): Promise<EtatAction> {
     message: `L'exemple n'a pas pu être chargé (${etape}). Réessaie.`,
   });
 
-  // 1. Propriétaires : un à Abidjan, une à Paris, un à Montréal.
+  // 1. Propriétaires : un à Dakar, une à Paris, un à Milan (diaspora).
   const { data: proprios, error: e1 } = await supabase
     .from("proprietaires")
     .insert([
-      { nom_complet: "Bernard Konan", telephone: "+2250700000010", pays: "Côte d'Ivoire" },
-      { nom_complet: "Aminata Koné", telephone: "+33600000011", email: "aminata.kone@exemple.com", pays: "France" },
-      { nom_complet: "Serge Kouassi", telephone: "+15140000012", pays: "Canada" },
+      { nom_complet: "Ousmane Diop", telephone: "+221770000010", pays: "Sénégal" },
+      { nom_complet: "Aminata Fall", telephone: "+33600000011", email: "aminata.fall@exemple.com", pays: "France" },
+      { nom_complet: "Cheikh Ndiaye", telephone: "+393400000012", pays: "Italie" },
     ])
     .select("id, nom_complet");
   if (e1 || !proprios) return echec("propriétaires");
@@ -37,14 +37,14 @@ export async function chargerExemple(): Promise<EtatAction> {
   const { data: biens, error: e2 } = await supabase
     .from("biens")
     .insert([
-      { nom: "Villa Les Palmiers", type: "villa", quartier: "Cocody", adresse: "Cocody Ambassades", proprietaire_id: p("Aminata Koné") },
-      { nom: "Appartement A2, Résidence Akwaba", type: "appartement", quartier: "Riviera", adresse: "Riviera 3", proprietaire_id: p("Aminata Koné") },
-      { nom: "Studio 4, Les Jardins", type: "studio", quartier: "Riviera", adresse: "Riviera Golf", proprietaire_id: p("Serge Kouassi") },
-      { nom: "Appartement B1", type: "appartement", quartier: "Marcory", adresse: "Marcory Zone 4", proprietaire_id: p("Bernard Konan") },
-      { nom: "Magasin rue du Canal", type: "magasin", quartier: "Marcory", adresse: "Marcory Résidentiel", proprietaire_id: p("Bernard Konan") },
-      { nom: "Duplex Angré 8e tranche", type: "villa", quartier: "Angré", adresse: "Angré 8e tranche", proprietaire_id: p("Serge Kouassi") },
-      { nom: "Bureau 302, Immeuble Lagune", type: "bureau", quartier: "Plateau", adresse: "Avenue Chardy", proprietaire_id: p("Aminata Koné") },
-      { nom: "Studio 2, Angré Château", type: "studio", quartier: "Angré", adresse: "Angré Château", proprietaire_id: p("Serge Kouassi") },
+      { nom: "Villa Les Palmiers", type: "villa", quartier: "Almadies", adresse: "Route des Almadies", ville: "Dakar", proprietaire_id: p("Aminata Fall") },
+      { nom: "Appartement A2, Résidence Teranga", type: "appartement", quartier: "Mermoz", adresse: "Mermoz Pyrotechnie", ville: "Dakar", proprietaire_id: p("Aminata Fall") },
+      { nom: "Studio 4, Les Jardins", type: "studio", quartier: "Sacré-Cœur", adresse: "Sacré-Cœur 3", ville: "Dakar", proprietaire_id: p("Cheikh Ndiaye") },
+      { nom: "Appartement B1", type: "appartement", quartier: "Point E", adresse: "Rue 3, Point E", ville: "Dakar", proprietaire_id: p("Ousmane Diop") },
+      { nom: "Magasin du marché Central", type: "magasin", quartier: "Escale", adresse: "Près du marché Central", ville: "Thiès", proprietaire_id: p("Ousmane Diop") },
+      { nom: "Duplex Ouakam", type: "villa", quartier: "Ouakam", adresse: "Cité Avion", ville: "Dakar", proprietaire_id: p("Cheikh Ndiaye") },
+      { nom: "Bureau 302, Immeuble Kébé", type: "bureau", quartier: "Plateau", adresse: "Avenue Georges Pompidou", ville: "Dakar", proprietaire_id: p("Aminata Fall") },
+      { nom: "Studio 2, Saly", type: "studio", quartier: "Saly Portudal", adresse: "Près de la plage", ville: "Mbour", proprietaire_id: p("Cheikh Ndiaye") },
     ])
     .select("id, nom");
   if (e2 || !biens) return echec("biens");
@@ -54,31 +54,31 @@ export async function chargerExemple(): Promise<EtatAction> {
   const { data: locs, error: e3 } = await supabase
     .from("locataires")
     .insert([
-      { nom_complet: "Adjoua Brou", telephone: "+2250700000001" },
-      { nom_complet: "Mamadou Traoré", telephone: "+2250700000002" },
-      { nom_complet: "Fatou Diabaté", telephone: "+2250700000003" },
-      { nom_complet: "Jean-Marc N'Guessan", telephone: "+2250700000004" },
-      { nom_complet: "Awa Ouattara", telephone: "+2250700000005" },
-      { nom_complet: "Christian Aka", telephone: "+2250700000006" },
-      { nom_complet: "Mariam Bamba", telephone: "+2250700000007" },
+      { nom_complet: "Mariama Sow", telephone: "+221770000001" },
+      { nom_complet: "Mamadou Ba", telephone: "+221770000002" },
+      { nom_complet: "Fatou Sy", telephone: "+221770000003" },
+      { nom_complet: "Jean-Pierre Mendy", telephone: "+221770000004" },
+      { nom_complet: "Awa Sarr", telephone: "+221770000005" },
+      { nom_complet: "Christian Gomis", telephone: "+221770000006" },
+      { nom_complet: "Mame Diarra Seck", telephone: "+221770000007" },
     ])
     .select("id, nom_complet");
   if (e3 || !locs) return echec("locataires");
   const l = (nom: string) => locs.find((x) => x.nom_complet === nom)!.id;
 
-  // 4. Baux (le Studio 2 d'Angré reste vacant).
+  // 4. Baux (le Studio 2 de Saly reste vacant).
   const moisCourant = `${aujourdhui().slice(0, 7)}-01`;
   const debut = `${decalerMois(moisCourant, -8)}-01`;
   const { data: baux, error: e4 } = await supabase
     .from("baux")
     .insert([
-      { bien_id: b("Villa Les Palmiers"), locataire_id: l("Christian Aka"), loyer_mensuel: 450000, jour_echeance: 5, debut },
-      { bien_id: b("Appartement A2, Résidence Akwaba"), locataire_id: l("Adjoua Brou"), loyer_mensuel: 200000, jour_echeance: 1, debut },
-      { bien_id: b("Studio 4, Les Jardins"), locataire_id: l("Mamadou Traoré"), loyer_mensuel: 75000, jour_echeance: 5, debut },
-      { bien_id: b("Appartement B1"), locataire_id: l("Fatou Diabaté"), loyer_mensuel: 150000, jour_echeance: 5, debut },
-      { bien_id: b("Magasin rue du Canal"), locataire_id: l("Jean-Marc N'Guessan"), loyer_mensuel: 180000, jour_echeance: 10, debut },
-      { bien_id: b("Duplex Angré 8e tranche"), locataire_id: l("Awa Ouattara"), loyer_mensuel: 350000, jour_echeance: 28, debut },
-      { bien_id: b("Bureau 302, Immeuble Lagune"), locataire_id: l("Mariam Bamba"), loyer_mensuel: 300000, jour_echeance: 5, debut },
+      { bien_id: b("Villa Les Palmiers"), locataire_id: l("Christian Gomis"), loyer_mensuel: 450000, jour_echeance: 5, debut },
+      { bien_id: b("Appartement A2, Résidence Teranga"), locataire_id: l("Mariama Sow"), loyer_mensuel: 200000, jour_echeance: 1, debut },
+      { bien_id: b("Studio 4, Les Jardins"), locataire_id: l("Mamadou Ba"), loyer_mensuel: 75000, jour_echeance: 5, debut },
+      { bien_id: b("Appartement B1"), locataire_id: l("Fatou Sy"), loyer_mensuel: 150000, jour_echeance: 5, debut },
+      { bien_id: b("Magasin du marché Central"), locataire_id: l("Jean-Pierre Mendy"), loyer_mensuel: 180000, jour_echeance: 10, debut },
+      { bien_id: b("Duplex Ouakam"), locataire_id: l("Awa Sarr"), loyer_mensuel: 350000, jour_echeance: 28, debut },
+      { bien_id: b("Bureau 302, Immeuble Kébé"), locataire_id: l("Mame Diarra Seck"), loyer_mensuel: 300000, jour_echeance: 5, debut },
     ])
     .select("id, bien_id, loyer_mensuel, jour_echeance");
   if (e4 || !baux) return echec("baux");
@@ -115,14 +115,14 @@ export async function chargerExemple(): Promise<EtatAction> {
     const moyen = bien.startsWith("Studio") || bien.startsWith("Appartement B1") ? "mobile_money" : bien.startsWith("Bureau") || bien.startsWith("Villa") ? "virement" : "especes";
 
     if (index < 2) {
-      // Mois passés : tout est payé, sauf le studio de Riviera le mois dernier (en retard).
+      // Mois passés : tout est payé, sauf le studio de Sacré-Cœur le mois dernier (en retard).
       if (index === 1 && bien === "Studio 4, Les Jardins") continue;
       paiements.push({ echeance_id: ech.id, montant: ech.montant_du, paye_le: borne(plusJours(ech.date_limite, index === 0 ? 2 : -1)), moyen });
       continue;
     }
     // Mois en cours.
-    if (bien === "Appartement A2, Résidence Akwaba" || bien === "Studio 4, Les Jardins") continue; // en retard
-    if (bien === "Duplex Angré 8e tranche") continue; // à venir (échéance le 28)
+    if (bien === "Appartement A2, Résidence Teranga" || bien === "Studio 4, Les Jardins") continue; // en retard
+    if (bien === "Duplex Ouakam") continue; // à venir (échéance le 28)
     if (bien === "Appartement B1") {
       paiements.push({ echeance_id: ech.id, montant: 100000, paye_le: borne(ech.date_limite), moyen, note: "Le reste promis en fin de semaine" });
       continue;
