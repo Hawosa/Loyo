@@ -23,7 +23,12 @@ import { visuels } from "@/config/visuels";
 export const metadata: Metadata = { title: "Tableau de bord" };
 
 const ORDRE: Record<string, number> = { en_retard: 0, partielle: 1, a_venir: 2, payee: 3 };
+// Par défaut, la liste ne montre que ce qui reste à encaisser :
+// quand tout est payé, elle est vide. "Toutes" réaffiche les loyers payés.
+const A_ENCAISSER = ["en_retard", "partielle", "a_venir"];
+const FILTRE_DEFAUT = "a_encaisser";
 const FILTRES = [
+  { id: "a_encaisser", libelle: "À encaisser" },
   { id: "tout", libelle: "Toutes" },
   { id: "en_retard", libelle: "En retard" },
   { id: "partielle", libelle: "Partiel" },
@@ -65,7 +70,7 @@ export default async function PageTableauDeBord({ searchParams }: PageProps<"/ta
   const params = await searchParams;
   const { supabase, nomAgence, whatsappAgence } = await lireProfil();
   const mois = moisDepuisParam(params.mois);
-  const filtre = FILTRES.some((f) => f.id === params.filtre) ? String(params.filtre) : "tout";
+  const filtre = FILTRES.some((f) => f.id === params.filtre) ? String(params.filtre) : FILTRE_DEFAUT;
   const auj = aujourdhui();
 
   // Crée les échéances du mois affiché (sans doublon).
@@ -104,8 +109,11 @@ export default async function PageTableauDeBord({ searchParams }: PageProps<"/ta
   const retards = toutes.filter((e) => e.statut === "en_retard");
   const montantRetard = retards.reduce((s, e) => s + (e.reste_du ?? 0), 0);
   const taux = attendu > 0 ? Math.round((encaisse / attendu) * 100) : 0;
-  const compte = (id: string) => (id === "tout" ? toutes.length : toutes.filter((e) => e.statut === id).length);
-  const visibles = filtre === "tout" ? toutes : toutes.filter((e) => e.statut === filtre);
+  const garde = (id: string) => (e: (typeof toutes)[number]) =>
+    id === "tout" || (id === "a_encaisser" ? A_ENCAISSER.includes(e.statut ?? "") : e.statut === id);
+  const compte = (id: string) => toutes.filter(garde(id)).length;
+  const visibles = toutes.filter(garde(filtre));
+  const nbPayees = compte("payee");
   const biens = nbBiens ?? 0;
   const loues = Math.min(nbLoues ?? 0, biens);
   const occupation = biens > 0 ? Math.round((loues / biens) * 100) : 0;
@@ -137,7 +145,7 @@ export default async function PageTableauDeBord({ searchParams }: PageProps<"/ta
 
   const precedent = decalerMois(mois, -1);
   const suivant = decalerMois(mois, 1);
-  const lienMois = (m: string) => `/tableau-de-bord?mois=${m}${filtre !== "tout" ? `&filtre=${filtre}` : ""}`;
+  const lienMois = (m: string) => `/tableau-de-bord?mois=${m}${filtre !== FILTRE_DEFAUT ? `&filtre=${filtre}` : ""}`;
   const moisCourant = mois.slice(0, 7) === auj.slice(0, 7);
 
   if (!nbBiens) {
@@ -245,12 +253,14 @@ export default async function PageTableauDeBord({ searchParams }: PageProps<"/ta
             <h2 id="titre-echeances" className="text-base font-semibold">
               Échéances du mois
             </h2>
-            <p className="text-[13px] text-texte-doux">Les retards en premier, puis par date limite.</p>
+            <p className="text-[13px] text-texte-doux">
+              {filtre === "a_encaisser" ? "Ce qui reste à encaisser : les retards en premier, puis par date limite." : "Les retards en premier, puis par date limite."}
+            </p>
           </div>
           <nav aria-label="Filtrer les échéances" className="-mx-1 flex gap-1 overflow-x-auto rounded-lg bg-surface-2 p-1 sm:mx-0 sm:self-start xl:self-auto">
             {FILTRES.map((f) => {
               const est = f.id === filtre;
-              const href = `/tableau-de-bord?mois=${mois.slice(0, 7)}${f.id !== "tout" ? `&filtre=${f.id}` : ""}`;
+              const href = `/tableau-de-bord?mois=${mois.slice(0, 7)}${f.id !== FILTRE_DEFAUT ? `&filtre=${f.id}` : ""}`;
               return (
                 <Link
                   key={f.id}
@@ -295,11 +305,24 @@ export default async function PageTableauDeBord({ searchParams }: PageProps<"/ta
             </ul>
           </>
         ) : (
-          <p className="px-6 py-12 text-center text-texte-doux">
-            {toutes.length
-              ? "Aucune échéance dans ce filtre."
-              : "Aucun bail en cours ce mois-ci. Mettez un bien en location depuis l'espace Biens."}
-          </p>
+          filtre === "a_encaisser" && toutes.length ? (
+            <div className="px-6 py-12 text-center">
+              <p className="font-serif text-xl font-medium">Tous les loyers de {nomDuMois(mois)} sont encaissés</p>
+              <p className="mt-2 text-texte-doux">Il ne reste rien à encaisser ce mois-ci.</p>
+              <Link
+                href={`/tableau-de-bord?mois=${mois.slice(0, 7)}&filtre=payee`}
+                className="mt-4 inline-block font-medium text-accent underline-offset-2 hover:underline"
+              >
+                Voir {nbPayees > 1 ? `les ${nbPayees} loyers payés` : "le loyer payé"}
+              </Link>
+            </div>
+          ) : (
+            <p className="px-6 py-12 text-center text-texte-doux">
+              {toutes.length
+                ? "Aucune échéance dans ce filtre."
+                : "Aucun bail en cours ce mois-ci. Mettez un bien en location depuis l'espace Biens."}
+            </p>
+          )
         )}
       </section>
 
