@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Logo } from "@/components/logo";
 import { lireProfil } from "@/lib/auth";
 import { planDe } from "@/config/site";
@@ -12,7 +13,11 @@ function initiales(texte: string) {
 }
 
 export default async function LayoutTableauDeBord({ children }: LayoutProps<"/tableau-de-bord">) {
-  const { nomAgence, plan, utilisateur } = await lireProfil();
+  const { nomAgence, plan, utilisateur, supabase } = await lireProfil();
+  // L'admin gère l'application, il n'est pas une agence : son espace est /admin.
+  // (Couvre aussi les liens e-mail et /connexion qui mènent ici.)
+  const { data: estAdmin } = await supabase.rpc("est_admin");
+  if (estAdmin === true) redirect("/admin");
   const p = planDe(plan);
   const email = utilisateur.email ?? "";
 

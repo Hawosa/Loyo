@@ -71,7 +71,9 @@ export async function connecter(_: EtatAction, fd: FormData): Promise<EtatAction
     }
     return { ok: false, message: "E-mail ou mot de passe incorrect." };
   }
-  redirect("/tableau-de-bord");
+  // L'admin de l'application arrive directement sur son espace /admin.
+  const { data: estAdmin } = await supabase.rpc("est_admin");
+  redirect(estAdmin === true ? "/admin" : "/tableau-de-bord");
 }
 
 export async function deconnecter() {
@@ -124,5 +126,6 @@ export async function changerMotDePasse(_: EtatAction, fd: FormData): Promise<Et
     }
     return { ok: false, message: "Le mot de passe n'a pas pu être changé. Redemandez un lien et réessayez." };
   }
-  redirect("/tableau-de-bord");
+  const { data: estAdmin } = await supabase.rpc("est_admin");
+  redirect(estAdmin === true ? "/admin" : "/tableau-de-bord");
 }

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { exigerAdmin } from "@/lib/admin";
 import { deconnecter } from "@/app/(auth)/actions";
@@ -37,10 +36,6 @@ export default async function LayoutAdmin({ children }: LayoutProps<"/admin">) {
           </div>
           <div className="space-y-1 border-t border-nav-bordure pt-4">
             <p className="truncate px-2 pb-2 text-xs text-nav-texte">{utilisateur.email}</p>
-            <Link href="/tableau-de-bord" className="flex min-h-10 items-center gap-2 rounded-md px-2 text-sm text-nav-texte hover:bg-nav-survol hover:text-nav-actif">
-              <ArrowLeft size={18} strokeWidth={1.75} aria-hidden="true" />
-              Mon agence
-            </Link>
             <form action={deconnecter}>
               <button type="submit" className="min-h-10 w-full rounded-md px-2 text-left text-sm text-nav-texte hover:bg-nav-survol hover:text-nav-actif">
                 Se déconnecter
@@ -56,9 +51,11 @@ export default async function LayoutAdmin({ children }: LayoutProps<"/admin">) {
             <Logo inverse />
             <BadgeAdmin inverse />
           </Link>
-          <Link href="/tableau-de-bord" className="inline-flex min-h-11 items-center rounded-md px-3 text-sm text-nav-texte hover:bg-nav-survol hover:text-nav-actif">
-            Mon agence
-          </Link>
+          <form action={deconnecter}>
+            <button type="submit" className="inline-flex min-h-11 items-center rounded-md px-3 text-sm text-nav-texte hover:bg-nav-survol hover:text-nav-actif">
+              Se déconnecter
+            </button>
+          </form>
         </header>
         <main className="mx-auto w-full max-w-[1240px] flex-1 px-4 pt-6 pb-28 sm:px-6 lg:px-10 lg:pt-9 lg:pb-14">{children}</main>
       </div>
