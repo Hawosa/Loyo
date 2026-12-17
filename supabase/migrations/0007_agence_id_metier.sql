@@ -1,4 +1,4 @@
--- 0006 · Les données métier appartiennent à l'AGENCE (et non plus à un compte)
+-- 0007 · Les données métier appartiennent à l'AGENCE (et non plus à un compte)
 --
 -- Pour les 7 tables métier (proprietaires, biens, locataires, baux, echeances,
 -- paiements_loyer, photos_biens) :
@@ -8,7 +8,7 @@
 --   3. suppressions en cascade remplacées par RESTRICT : l'historique financier
 --      ne peut plus disparaître en supprimant un bien ou un bail ;
 --   4. user_id devient l'AUTEUR de la ligne (traçabilité), forcé par la base ;
---   5. nouvelles politiques RLS : membre actif + permission (voir 0005) ;
+--   5. nouvelles politiques RLS : membre actif + permission (voir 0006) ;
 --   6. nouvelles colonnes (commune, référence, caution, archivage…) et
 --      nouvelles valeurs (types de biens, moyens de paiement Wave / Orange Money).
 -- Aucune ligne existante n'est supprimée.
@@ -17,7 +17,7 @@ create extension if not exists btree_gist with schema extensions;
 
 -- ─────────────────────────────────────────────────────────────
 -- 1. agence_id : ajout et reprise des données existantes.
--- Chaque compte existant possède exactement une agence (créée par 0005).
+-- Chaque compte existant possède exactement une agence (créée par 0006).
 -- ─────────────────────────────────────────────────────────────
 do $$
 declare
@@ -307,7 +307,7 @@ $$;
 
 -- ─────────────────────────────────────────────────────────────
 -- 8. Vue des échéances : jointures par agence (et non plus par auteur),
--- contre-écritures comprises (voir 0007), statut calculé à la date de Dakar.
+-- contre-écritures comprises (voir 0008), statut calculé à la date de Dakar.
 -- ─────────────────────────────────────────────────────────────
 drop view public.vue_echeances;
 create view public.vue_echeances

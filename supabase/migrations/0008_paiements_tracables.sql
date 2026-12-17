@@ -1,4 +1,4 @@
--- 0007 · Paiements traçables
+-- 0008 · Paiements traçables
 --
 -- Un paiement enregistré ne se modifie ni ne se supprime plus jamais.
 -- Pour corriger une erreur, on enregistre une ANNULATION (contre-écriture) :

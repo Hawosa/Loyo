@@ -12,6 +12,7 @@ create table auth.users (
   id uuid primary key,
   aud text, role text, email text unique,
   raw_user_meta_data jsonb default '{}'::jsonb,
+  phone text, last_sign_in_at timestamptz,
   created_at timestamptz default now()
 );
 create function auth.uid() returns uuid language sql stable as $$

@@ -1,11 +1,11 @@
--- 0005 · Agences, membres, invitations et permissions
+-- 0006 · Agences, membres, invitations et permissions
 --
 -- Jusqu'ici : un compte = une agence (profils.nom_agence).
 -- Désormais : une agence est un espace de travail à part entière, avec plusieurs
 -- membres, chacun avec un rôle. Une personne peut être membre de plusieurs agences.
 --
 -- Cette migration AJOUTE des tables et des fonctions ; elle ne touche pas encore
--- aux tables métier (voir 0006). Le numéro WhatsApp de l'agence (0004) est
+-- aux tables métier (voir 0007). Le numéro WhatsApp de l'agence (0004) est
 -- recopié dans agences.telephone. Chaque compte existant reçoit sa propre agence,
 -- dont il devient propriétaire (OWNER).
 --
@@ -14,28 +14,7 @@
 -- La matrice des permissions est décrite dans docs/matrice-permissions.md et
 -- codée UNE seule fois ici, dans public.roles_autorises().
 
--- ─────────────────────────────────────────────────────────────
--- Plans (formules d'abonnement). Table de référence : lecture seule.
--- Les prix restent des hypothèses (docs/cahier-des-charges-sall-immobilier.md).
--- ─────────────────────────────────────────────────────────────
-create table public.plans (
-  id text primary key check (id ~ '^[a-z_]{2,30}$'),
-  nom text not null check (char_length(nom) between 2 and 60),
-  prix_mensuel integer check (prix_mensuel is null or prix_mensuel >= 0), -- FCFA, null = sur devis
-  limite_biens integer check (limite_biens is null or limite_biens > 0), -- null = illimité
-  limite_utilisateurs integer check (limite_utilisateurs is null or limite_utilisateurs > 0),
-  actif boolean not null default true
-);
-
-insert into public.plans (id, nom, prix_mensuel, limite_biens, limite_utilisateurs) values
-  ('decouverte', 'Découverte', 0, 5, 1),
-  ('agence', 'Agence', 15000, 40, 5),
-  ('developpement', 'Développement', null, null, null);
-
-alter table public.plans enable row level security;
-create policy plans_lecture on public.plans for select to authenticated using (true);
-revoke all on public.plans from anon;
-revoke insert, update, delete on public.plans from authenticated;
+-- Plans : la table public.plans est créée par 0005_espace_admin (même définition).
 
 -- ─────────────────────────────────────────────────────────────
 -- Agences : l'espace de travail.

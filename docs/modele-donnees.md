@@ -175,15 +175,16 @@ Toutes : `set search_path = ''`, noms qualifiés (`public.…`), paramètres vé
 
 ## 6. Plan des migrations
 
-Les numéros 0003 (photos des biens) et 0004 (numéro WhatsApp de l'agence) ont été pris entre-temps par d'autres évolutions déjà appliquées ; la refonte commence donc à 0005.
+Les numéros 0003 (photos des biens), 0004 (numéro WhatsApp de l'agence) et 0005 (espace admin : `plans`, `admins`, `abonnements`, `paiements_abonnement`, `journal_admin`) appartiennent à d'autres évolutions ; la refonte commence donc à 0006. La table `plans` est créée par 0005, avec la définition prévue ici.
 
 | Migration | Contenu | État |
 |---|---|---|
-| `0005_agences_et_membres` | `plans`, `agences`, `membres_agence`, `invitations_agence`, `historique_roles`, matrice `roles_autorises`, `a_la_permission`, fonctions d'équipe ; une agence par compte existant (OWNER), numéro WhatsApp recopié | Écrite, testée en local |
-| `0006_agence_id_metier` | `agence_id` sur les 7 tables (photos comprises), clés composées, RESTRICT, auteur forcé, nouvelles colonnes et valeurs, RLS par permission, limite du plan, vue et rapport par agence, passerelle profils → agences | Écrite, testée en local |
-| `0007_paiements_tracables` | Contre-écritures, aucun UPDATE/DELETE, contrôle du reste dû avec verrou, `enregistrer_paiement`, `annuler_paiement` | Écrite, testée en local |
-| `0008_jetons_rapports` | Jetons hachés, expiration, révocation, mois autorisés | À écrire |
-| `0009_journal` | Journal d'activité + triggers | À écrire |
-| `0010_echeances_automatiques` | pg_cron, nettoyage des échéances futures sans paiement (après accord) | À écrire |
+| `0006_agences_et_membres` | `agences`, `membres_agence`, `invitations_agence`, `historique_roles`, matrice `roles_autorises`, `a_la_permission`, fonctions d'équipe ; une agence par compte existant (OWNER), numéro WhatsApp recopié | Écrite, testée en local |
+| `0007_agence_id_metier` | `agence_id` sur les 7 tables (photos comprises), clés composées, RESTRICT, auteur forcé, nouvelles colonnes et valeurs, RLS par permission, limite du plan, vue et rapport par agence, passerelle profils → agences | Écrite, testée en local |
+| `0008_paiements_tracables` | Contre-écritures, aucun UPDATE/DELETE, contrôle du reste dû avec verrou, `enregistrer_paiement`, `annuler_paiement` | Écrite, testée en local |
+| `0009_jetons_rapports` | Jetons hachés, expiration, révocation, mois autorisés | À écrire |
+| `0010_journal` | Journal d'activité + triggers | À écrire |
+| `0011_echeances_automatiques` | pg_cron, nettoyage des échéances futures sans paiement (après accord) | À écrire |
+| à prévoir | Abonnement par agence : `abonnements.agence_id`, une seule source pour le plan (`abonnements` ou `agences.plan_id`), compteurs admin par agence | À écrire |
 
 Aucune migration ne supprime de paiement. Tests : `supabase/tests/securite_multi_agences.sql` (35 scénarios).
