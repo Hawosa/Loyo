@@ -110,3 +110,43 @@ export function joursEntre(a: string, b: string): number {
   const d = (s: string) => Date.UTC(Number(s.slice(0, 4)), Number(s.slice(5, 7)) - 1, Number(s.slice(8, 10)));
   return Math.round((d(b) - d(a)) / 86_400_000);
 }
+
+const fmtDateHeure = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Dakar" });
+const fmtHeure = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Dakar" });
+
+/** Horodatage ISO → « 17 déc. 2026 » (heure de Dakar). */
+export function formaterDateLongue(iso: string | null | undefined): string {
+  if (!iso) return "";
+  return fmtDateHeure.format(new Date(iso));
+}
+
+/** Horodatage ISO → « 17 déc. 2026 · 19:40 ». */
+export function formaterDateHeure(iso: string | null | undefined): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return `${fmtDateHeure.format(d)} · ${fmtHeure.format(d)}`;
+}
+
+/** « il y a 2 h », « il y a 3 j », « à l'instant ». Au-delà de 60 jours : la date. */
+export function ilYA(iso: string | null | undefined, maintenant = Date.now()): string {
+  if (!iso) return "";
+  const s = Math.max(0, Math.round((maintenant - new Date(iso).getTime()) / 1000));
+  if (s < 60) return "à l'instant";
+  const min = Math.round(s / 60);
+  if (min < 60) return `il y a ${min}\u00a0min`;
+  const h = Math.round(min / 60);
+  if (h < 24) return `il y a ${h}\u00a0h`;
+  const j = Math.round(h / 24);
+  if (j < 60) return `il y a ${j}\u00a0j`;
+  return `le ${formaterDateLongue(iso)}`;
+}
+
+/** Jours restants (arrondis) avant un horodatage ; négatif s'il est passé. */
+export function joursRestants(iso: string, maintenant = Date.now()): number {
+  return Math.ceil((new Date(iso).getTime() - maintenant) / 86_400_000);
+}
+
+/** Instant présent (ms). Lu une fois par requête côté serveur. */
+export function instant(): number {
+  return Date.now();
+}

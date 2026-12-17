@@ -2,7 +2,10 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/lib/database.types";
 
-const ROUTES_PROTEGEES = ["/tableau-de-bord", "/nouveau-mot-de-passe"];
+// /admin : la connexion est exigée ici ; le droit admin est vérifié dans le layout et chaque action.
+const ROUTES_PROTEGEES = ["/tableau-de-bord", "/admin", "/nouveau-mot-de-passe"];
+// Dernière activité : au plus une écriture toutes les 5 minutes (petit cookie témoin).
+const COOKIE_ACTIVITE = "sall-activite";
 const ROUTES_INVITE = ["/connexion", "/inscription"];
 
 export async function rafraichirSession(requete: NextRequest) {
@@ -35,6 +38,12 @@ export async function rafraichirSession(requete: NextRequest) {
     cible.pathname = "/connexion";
     cible.search = "";
     return NextResponse.redirect(cible);
+  }
+
+  if (connecte && !requete.cookies.has(COOKIE_ACTIVITE) && (chemin === "/tableau-de-bord" || chemin.startsWith("/tableau-de-bord/"))) {
+    // La fonction SQL n'écrit que si la dernière activité date de plus de 5 minutes.
+    await supabase.rpc("marquer_activite");
+    reponse.cookies.set(COOKIE_ACTIVITE, "1", { maxAge: 300, httpOnly: true, sameSite: "lax", secure: true, path: "/" });
   }
 
   if (connecte && ROUTES_INVITE.includes(chemin)) {
