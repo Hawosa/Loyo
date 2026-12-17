@@ -39,7 +39,9 @@ export async function lireComptes(): Promise<CompteAdmin[]> {
   const { supabase } = await exigerAdmin();
   const { data, error } = await supabase.rpc("admin_utilisateurs");
   if (error) echec("les comptes");
-  return data ?? [];
+  // Les comptes admin gèrent l'application : ce ne sont pas des agences clientes,
+  // ils n'entrent ni dans la liste des clients ni dans les chiffres.
+  return (data ?? []).filter((c) => !c.est_admin);
 }
 
 export async function lirePaiements(): Promise<PaiementAdmin[]> {
