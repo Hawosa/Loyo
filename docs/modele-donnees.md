@@ -175,15 +175,16 @@ Toutes : `set search_path = ''`, noms qualifiés (`public.…`), paramètres vé
 
 ## 6. Plan des migrations
 
-> **Mise à jour du 15/12/2026** : le numéro `0003` a été pris par `0003_photos_biens` (photos des biens, espace de stockage privé). Les migrations ci‑dessous gardent leur ordre et seront numérotées à partir de `0004` au moment de leur écriture. La table `photos_biens` suit les mêmes règles que les tables métier : elle recevra `agence_id` dans la migration « agence_id métier », et les règles du stockage passeront de « le bien m'appartient » à « j'ai la permission sur l'agence du bien ». Les fichiers sont rangés par bien (`<bien_id>/<photo>.jpg`), donc **aucun fichier ne sera déplacé**.
+Les numéros 0003 (photos des biens), 0004 (numéro WhatsApp de l'agence) et 0005 (espace admin : `plans`, `admins`, `abonnements`, `paiements_abonnement`, `journal_admin`) appartiennent à d'autres évolutions ; la refonte commence donc à 0006. La table `plans` est créée par 0005, avec la définition prévue ici.
 
-| Migration | Contenu | Risque |
+| Migration | Contenu | État |
 |---|---|---|
-| `0003_agences_et_membres` | `plans`, `agences`, `membres_agence`, `invitations_agence`, `historique_roles`, `a_la_permission` ; une agence par profil existant, son utilisateur devient OWNER ; nouveau trigger d'inscription | Faible (ajouts) |
-| `0004_agence_id_metier` | Ajout de `agence_id` sur les 6 tables (+ `photos_biens`), remplissage depuis `user_id`, nouvelles contraintes composées, nouvelles colonnes (commune, référence, caution…), extension des types et moyens, nouvelles politiques RLS, suppression des anciennes, `on delete restrict` | **Élevé** : testée deux fois sur le projet de test avec une copie des données |
-| `0005_paiements_tracables` | Contre‑écritures, retrait de `UPDATE`/`DELETE`, fonctions d'encaissement et d'annulation | Moyen |
-| `0006_jetons_rapports` | Table des jetons hachés, migration des jetons existants (hachés), nouvelle fonction de rapport | Moyen (les anciens liens continuent de fonctionner jusqu'à expiration) |
-| `0007_journal` | Journal d'activité + triggers | Faible |
-| `0008_echeances_automatiques` | pg_cron, contrainte d'exclusion des baux, nettoyage des échéances futures créées par erreur **sans paiement** (après accord) | Moyen |
+| `0006_agences_et_membres` | `agences`, `membres_agence`, `invitations_agence`, `historique_roles`, matrice `roles_autorises`, `a_la_permission`, fonctions d'équipe ; une agence par compte existant (OWNER), numéro WhatsApp recopié | Écrite, testée en local |
+| `0007_agence_id_metier` | `agence_id` sur les 7 tables (photos comprises), clés composées, RESTRICT, auteur forcé, nouvelles colonnes et valeurs, RLS par permission, limite du plan, vue et rapport par agence, passerelle profils → agences | Écrite, testée en local |
+| `0008_paiements_tracables` | Contre-écritures, aucun UPDATE/DELETE, contrôle du reste dû avec verrou, `enregistrer_paiement`, `annuler_paiement` | Écrite, testée en local |
+| `0009_jetons_rapports` | Jetons hachés, expiration, révocation, mois autorisés | À écrire |
+| `0010_journal` | Journal d'activité + triggers | À écrire |
+| `0011_echeances_automatiques` | pg_cron, nettoyage des échéances futures sans paiement (après accord) | À écrire |
+| à prévoir | Abonnement par agence : `abonnements.agence_id`, une seule source pour le plan (`abonnements` ou `agences.plan_id`), compteurs admin par agence | À écrire |
 
-Aucune migration ne supprime de paiement. Le nettoyage de la 0008 ne touche que des échéances futures sans aucun paiement, et sera montré à Sall avant d'être appliqué.
+Aucune migration ne supprime de paiement. Tests : `supabase/tests/securite_multi_agences.sql` (35 scénarios).

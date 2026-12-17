@@ -97,7 +97,7 @@ Les préversions Vercel (une par branche) doivent pointer vers le **projet de te
 ## 6. Migrations
 
 - `0001` et `0002` ne sont jamais modifiées.
-- Numérotation : `0003_agences_et_membres.sql`, `0004_agence_id_metier.sql`, `0005_paiements_tracables.sql`, `0006_jetons_rapports.sql`, `0007_journal.sql`, `0008_echeances_automatiques.sql` (proposition, voir `modele-donnees.md`).
+- Numérotation : `0006_agences_et_membres.sql`, `0007_agence_id_metier.sql`, `0008_paiements_tracables.sql`, `0009_jetons_rapports.sql`, `0010_journal.sql`, `0011_echeances_automatiques.sql` (proposition, voir `modele-donnees.md`).
 - Chaque migration : commentée en français, appliquée d'abord au projet de test, testée, **relue et validée par Sall**, puis appliquée en production.
 - Après chaque migration : régénération de `database.types.ts`.
 
