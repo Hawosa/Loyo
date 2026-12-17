@@ -15,6 +15,73 @@ export type Database = {
   };
   public: {
     Tables: {
+      abonnements: {
+        Row: {
+          user_id: string;
+          plan_id: string;
+          statut: string;
+          debut: string;
+          fin: string;
+          modifie_le: string;
+        };
+        Insert: { [_ in never]: never };
+        Update: { [_ in never]: never };
+        Relationships: [];
+      };
+      admins: {
+        Row: {
+          user_id: string;
+          created_at: string;
+        };
+        Insert: { [_ in never]: never };
+        Update: { [_ in never]: never };
+        Relationships: [];
+      };
+      journal_admin: {
+        Row: {
+          id: string;
+          admin_id: string | null;
+          action: string;
+          cible: string | null;
+          details: Json;
+          created_at: string;
+        };
+        Insert: { [_ in never]: never };
+        Update: { [_ in never]: never };
+        Relationships: [];
+      };
+      paiements_abonnement: {
+        Row: {
+          id: string;
+          user_id: string;
+          plan_id: string;
+          montant: number;
+          devise: string;
+          fournisseur: string;
+          reference: string;
+          statut: string;
+          periode_debut: string;
+          periode_fin: string;
+          enregistre_par: string | null;
+          cree_le: string;
+        };
+        Insert: { [_ in never]: never };
+        Update: { [_ in never]: never };
+        Relationships: [];
+      };
+      plans: {
+        Row: {
+          id: string;
+          nom: string;
+          prix_mensuel: number | null;
+          limite_biens: number | null;
+          limite_utilisateurs: number | null;
+          actif: boolean;
+        };
+        Insert: { [_ in never]: never };
+        Update: { [_ in never]: never };
+        Relationships: [];
+      };
       baux: {
         Row: {
           bien_id: string;
@@ -255,6 +322,7 @@ export type Database = {
           plan: string;
           user_id: string;
           whatsapp_agence: string | null;
+          derniere_activite: string | null;
         };
         Insert: {
           cree_le?: string;
@@ -331,6 +399,66 @@ export type Database = {
       };
     };
     Functions: {
+      est_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      marquer_activite: { Args: Record<PropertyKey, never>; Returns: undefined };
+      admin_utilisateurs: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          user_id: string;
+          email: string | null;
+          telephone: string | null;
+          nom_agence: string | null;
+          inscrit_le: string;
+          derniere_connexion: string | null;
+          derniere_activite: string | null;
+          plan_id: string | null;
+          plan_nom: string | null;
+          prix_mensuel: number | null;
+          statut: string | null;
+          debut: string | null;
+          fin: string | null;
+          nb_biens: number;
+          nb_locataires: number;
+          nb_baux_actifs: number;
+          est_admin: boolean;
+        }[];
+      };
+      admin_paiements: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          id: string;
+          user_id: string;
+          email: string | null;
+          nom_agence: string | null;
+          plan_id: string;
+          montant: number;
+          devise: string;
+          fournisseur: string;
+          reference: string;
+          statut: string;
+          periode_debut: string;
+          periode_fin: string;
+          cree_le: string;
+        }[];
+      };
+      admin_journal: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          id: string;
+          admin_id: string | null;
+          admin_email: string | null;
+          action: string;
+          cible: string | null;
+          cible_email: string | null;
+          cible_nom: string | null;
+          details: Json;
+          created_at: string;
+        }[];
+      };
+      admin_activer: { Args: { p_user_id: string; p_reference: string; p_plan_id?: string }; Returns: undefined };
+      admin_prolonger: { Args: { p_user_id: string; p_motif?: string }; Returns: undefined };
+      admin_changer_plan: { Args: { p_user_id: string; p_plan_id: string }; Returns: undefined };
+      admin_suspendre: { Args: { p_user_id: string; p_motif?: string }; Returns: undefined };
       generer_echeances: { Args: { p_mois: string }; Returns: number };
       whatsapp_agence_rapport: {
         Args: { p_jeton: string };
